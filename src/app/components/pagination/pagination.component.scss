@@ -10,7 +10,7 @@
 
 a {
   text-align: center;
-  color: rgba(0, 0, 0, 0.87);
+  color: var(--fs-list-ink, rgba(0, 0, 0, 0.87));
   text-decoration: none;
   font-size: 15px;
   cursor: pointer;
@@ -23,7 +23,7 @@ a {
   &.disabled {
     pointer-events: none;
     cursor: default;
-    color: #d8d8d8;
+    color: var(--fs-list-ink-disabled, #d8d8d8);
   }
 }
 

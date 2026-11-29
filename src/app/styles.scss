@@ -65,7 +65,7 @@
               clip-path: xywh(0 3px 100% calc(100% - 6px) round 10px);
 
               td {
-                background-color: #fafafa;
+                background-color: var(--fs-list-card-row, #fafafa);
               }
             }
           }
@@ -78,15 +78,15 @@
       tbody {
         td {
           box-sizing: border-box;
-          border-top: 1px solid #e7e7e7;
+          border-top: 1px solid var(--fs-list-line, #e7e7e7);
         }
         
         tr:first-child td {
-          border-color: #c4c4c4;
+          border-color: var(--fs-list-line-strong, #c4c4c4);
         }
 
         tr:last-child td {
-          border-bottom: 1px solid #c4c4c4;
+          border-bottom: 1px solid var(--fs-list-line-strong, #c4c4c4);
         }
       }
 
@@ -94,7 +94,7 @@
         &.has-dragging {
           thead {
             th {
-              border-color: #e7e7e7;
+              border-color: var(--fs-list-line, #e7e7e7);
             }
           }
 

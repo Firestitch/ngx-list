@@ -8,6 +8,39 @@
 
 $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !default;
 
+// THE LIST'S OWN SHADES, LIGHT AS THEY ALWAYS WERE, AND @firestitch/style's
+// TOKENS ON A DARK PAGE.
+//
+// Every rule below reads these rather than a literal, so a dark page (<html>
+// marked by FsColorScheme) re-paints the list with nothing set by the app: a
+// hovered row was #f6f6f6 under light ink, white on a dark list. Declared on
+// the host, so the rows, head and pagination inside it inherit them. Light
+// keeps the exact values it had.
+:host {
+  --fs-list-row-hover: #f6f6f6;
+  --fs-list-card-row: #fafafa;
+  --fs-list-line: #e7e7e7;
+  --fs-list-line-strong: #c4c4c4;
+  --fs-list-action-fill: #fefefe;
+  --fs-list-drag-fill: #fff;
+  --fs-list-drag-placeholder: #c3c3c3;
+  --fs-list-ink: rgba(0, 0, 0, 0.87);
+  --fs-list-ink-disabled: #d8d8d8;
+}
+
+:host-context(.theme-dark),
+:host-context([data-theme='dark']) {
+  --fs-list-row-hover: var(--fs-color-hover);
+  --fs-list-card-row: var(--fs-surface-sunken);
+  --fs-list-line: var(--fs-hairline);
+  --fs-list-line-strong: var(--fs-hairline-strong);
+  --fs-list-action-fill: var(--fs-surface-background);
+  --fs-list-drag-fill: var(--fs-surface-background);
+  --fs-list-drag-placeholder: var(--fs-color-selected);
+  --fs-list-ink: var(--fs-color-text);
+  --fs-list-ink-disabled: var(--fs-color-text-faint);
+}
+
 :host {
   display: block;
   width: 100%;
@@ -108,7 +141,7 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
             transform: translateY(-50%);
 
             .mat-mdc-button-base {
-              background: #fefefe;
+              background: var(--fs-list-action-fill, #fefefe);
               @include mat.elevation(1);
             }
           }
@@ -240,7 +273,7 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
       // Group headers and group footers never highlight -- same as tfoot.
       .fs-list-row:not(.fs-list-row-group):not(.fs-list-row-group-footer):hover {
         .fs-list-col {
-          background-color: #f6f6f6;
+          background-color: var(--fs-list-row-hover, #f6f6f6);
         }
       }
     }

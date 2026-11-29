@@ -7,7 +7,7 @@ th {
   &.sorting {
     cursor: pointer;
     &:hover {
-      background-color: #F6F6F6;
+      background-color: var(--fs-list-row-hover, #f6f6f6);
     }
   }
 
