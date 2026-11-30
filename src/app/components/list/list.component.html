@@ -119,11 +119,13 @@
           </fs-list-loader>
         }
       </div>
-      <fs-list-pagination
-        class="fs-list-pagination"
-        [rows]="listData"
-        [pagination]="list.paging">
-      </fs-list-pagination>
+      @if (list.paging.hasControls) {
+        <fs-list-pagination
+          class="fs-list-pagination"
+          [rows]="listData"
+          [pagination]="list.paging">
+        </fs-list-pagination>
+      }
       @if (!firstLoad) {
         @if (listData.length === 0) {
           <div

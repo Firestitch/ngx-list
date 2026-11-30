@@ -238,6 +238,26 @@ export class PaginationController {
   }
 
   /**
+   * If the list draws a pages bar under its rows. A list with paging off, or one whose rows
+   * all fit on the first page, draws none, so it leaves no empty strip below the last row.
+   */
+  public get hasControls(): boolean {
+    if (this.hasNoneStrategy) {
+      return false;
+    }
+
+    if (this.hasManyStrategy) {
+      return !(this._pageRecords === 0 && this._page === 1);
+    }
+
+    if (this.loadMoreEnabled) {
+      return this.hasNextPage;
+    }
+
+    return this.records > this.limit;
+  }
+
+  /**
    * If prev page can be activated
    *
    */

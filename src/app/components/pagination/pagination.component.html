@@ -7,63 +7,56 @@
     <ng-container *ngTemplateOutlet="strategyOffsetPage"></ng-container>
   }
 </div>
+<!-- The list renders this only when PaginationController.hasControls says there is a bar to draw -->
 <ng-template #strategyLoadMore>
-  @if (pagination.hasNextPage) {
-    <div class="fs-list-load-more">
-      <button
-          mat-stroked-button
-          type="button"
-          [class]="pagination.loadMoreButtonClass"
-          [color]="pagination.loadMoreButtonColor"
-          (click)="next()">
-        {{ pagination.loadMoreLabel }}
-      </button>
-    </div>
-  }
+  <div class="fs-list-load-more">
+    <button
+        mat-stroked-button
+        type="button"
+        [class]="pagination.loadMoreButtonClass"
+        [color]="pagination.loadMoreButtonColor"
+        (click)="next()">
+      {{ pagination.loadMoreLabel }}
+    </button>
+  </div>
 </ng-template>
 <ng-template #strategyOffsetPage>
-  @if (pagination.records > pagination.limit) {
-    @if (pagination?.pages) {
-    }
-    <ng-container
-      [ngTemplateOutlet]="firstPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
-    </ng-container>
-    <ng-container
-      [ngTemplateOutlet]="prevPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
-    </ng-container>
-    <div class="number">
-      {{ pagination.page | fsFormatNumber }} of                                                                                                                                                                                                                                                                                                                                     {{ pagination.pages | fsFormatNumber }}
-    </div>
-    <ng-container
-      [ngTemplateOutlet]="nextPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
-    </ng-container>
-    <ng-container
-      [ngTemplateOutlet]="lastPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
-    </ng-container>
-  }
+  <ng-container
+    [ngTemplateOutlet]="firstPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
+  </ng-container>
+  <ng-container
+    [ngTemplateOutlet]="prevPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
+  </ng-container>
+  <div class="number">
+    {{ pagination.page | fsFormatNumber }} of {{ pagination.pages | fsFormatNumber }}
+  </div>
+  <ng-container
+    [ngTemplateOutlet]="nextPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
+  </ng-container>
+  <ng-container
+    [ngTemplateOutlet]="lastPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
+  </ng-container>
 </ng-template>
 <ng-template #strategyMany>
-  @if (!(pagination.pageRecords ===0 && pagination.page === 1)) {
-    <ng-container
-      [ngTemplateOutlet]="firstPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
-    </ng-container>
-    <ng-container
-      [ngTemplateOutlet]="prevPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
-    </ng-container>
-    <div class="number">
-      {{ pagination.page }}
-    </div>
-    <ng-container
-      [ngTemplateOutlet]="nextPageButton"
-      [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
-    </ng-container>
-  }
+  <ng-container
+    [ngTemplateOutlet]="firstPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
+  </ng-container>
+  <ng-container
+    [ngTemplateOutlet]="prevPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
+  </ng-container>
+  <div class="number">
+    {{ pagination.page }}
+  </div>
+  <ng-container
+    [ngTemplateOutlet]="nextPageButton"
+    [ngTemplateOutletContext]="{ disabled: !pagination.hasNextPage }">
+  </ng-container>
 </ng-template>
 <ng-template
     #firstPageButton
