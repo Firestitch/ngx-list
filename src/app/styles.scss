@@ -143,6 +143,16 @@
   //   --fs-list-group-fill   a band behind a group's heading row (none)
   //   --fs-list-group-gap    room left clear above a group's band, so one group stands apart
   //                          from the last (0)
+  //   --fs-list-head-padding-block   the column titles' room above and below them (8px)
+  //   --fs-list-head-hover   the fill of a sortable title under the pointer (--fs-list-row-hover)
+  //   --fs-list-row-padding-block    a row's room above and below its cells (8px)
+  //   --fs-list-group-padding-block  a group's heading row's room, under its gap (a row's)
+  //   --fs-list-group-weight, --fs-list-group-ink
+  //                          the weight and colour of a group's name, in its first cell (the cell's)
+  //   --fs-list-fill-line    the line along a fill's edges: above and under a group's band and
+  //                          the hovered row (--fs-list-line)
+  //   --fs-list-foot-line    a line over the totals and the pages, stopping at the line inset
+  //                          as the rows' do (none: the last row's own line closes the rows)
   // All are read with a fallback, never declared on the list, so a card or page around
   // the list can set them for every list inside it.
   .fs-list-table.style-line,
@@ -151,11 +161,31 @@
     border-collapse: separate;
   }
 
+  // The titles' and rows' room above and below their text. As weak as the cells' own 8px,
+  // which these replace, so an app's padding for its cells still wins.
+  .fs-list-table:where(.style-line, :not(.style-card):not(.style-basic)) {
+    thead th {
+      padding-block: var(--fs-list-head-padding-block, 8px);
+    }
+
+    tbody tr td {
+      padding-block: var(--fs-list-row-padding-block, 8px);
+    }
+  }
+
   // A group's band leaves its gap clear above it, and its cells take the gap on top of
   // their padding so the group's name stays centred in what shows. As weak as the cells'
-  // own 8px, which it adds to, so an app's padding for its cells still wins.
+  // own padding, which it follows, so an app's padding for its cells still wins.
   .fs-list-table:where(.style-line, :not(.style-card):not(.style-basic)) tbody tr:where(.fs-list-row-group) > td {
-    padding-top: calc(8px + var(--fs-list-group-gap, 0px));
+    padding-top: calc(var(--fs-list-group-padding-block, var(--fs-list-row-padding-block, 8px)) + var(--fs-list-group-gap, 0px));
+    padding-bottom: var(--fs-list-group-padding-block, var(--fs-list-row-padding-block, 8px));
+  }
+
+  // A group's name. Weaker than any rule an app has for its cells, and inheriting unless
+  // the tokens are set, so a list that sets neither looks as it did.
+  :where(.fs-list-table:is(.style-line, :not(.style-card):not(.style-basic)) tbody tr.fs-list-row-group > td:first-child) {
+    color: var(--fs-list-group-ink, inherit);
+    font-weight: var(--fs-list-group-weight, inherit);
   }
 
   // The row under the pointer, when the list lights it (rowHoverHighlight, on by default).
@@ -184,6 +214,37 @@
   .fs-list-table.style-line,
   .fs-list-table:not(.style-card):not(.style-basic) {
 
+    // A line along a cell starts in the first cell, and stops in the last, the line inset
+    // in from the list's sides
+    tbody td,
+    tfoot td {
+      --fs-list-row-line-size: 100%;
+      --fs-list-row-line-x: 0%;
+
+      &:first-child {
+        --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
+        --fs-list-row-line-x: 100%;
+      }
+
+      &:last-child {
+        --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
+        --fs-list-row-line-x: 0%;
+      }
+
+      &:first-child:last-child {
+        --fs-list-row-line-size: calc(100% - 2 * var(--fs-list-line-inset, 0px));
+        --fs-list-row-line-x: 50%;
+      }
+    }
+
+    // The line over the totals
+    tfoot td {
+      background-image: linear-gradient(var(--fs-list-foot-line, transparent), var(--fs-list-foot-line, transparent));
+      background-repeat: no-repeat;
+      background-size: var(--fs-list-row-line-size) 1px;
+      background-position: var(--fs-list-row-line-x) 0;
+    }
+
     // A row's line is painted along the top of its cells rather than drawn as their
     // border, so the first cell's can start, and the last cell's stop, the line inset in
     // from the list's sides. The border stays, transparent, so a row is as tall as it was
@@ -191,8 +252,6 @@
     tbody {
       td {
         --fs-list-row-line: var(--fs-list-line, #e7e7e7);
-        --fs-list-row-line-size: 100%;
-        --fs-list-row-line-x: 0%;
         box-sizing: border-box;
         border-top: 1px solid transparent;
         background-image: linear-gradient(var(--fs-list-row-line), var(--fs-list-row-line));
@@ -200,20 +259,20 @@
         background-origin: border-box;
         background-size: var(--fs-list-row-line-size) 1px;
         background-position: var(--fs-list-row-line-x) 0;
+      }
 
-        &:first-child {
-          --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
-          --fs-list-row-line-x: 100%;
-        }
+      // The lines along a fill's edges: a group's band and the row under it, and the hovered
+      // row (when the list lights it) and the row under it. As weak as the rows' own line,
+      // so the first row keeps its strong one.
+      :where(tr.fs-list-row-group, tr.fs-list-row-group + tr) > td {
+        --fs-list-row-line: var(--fs-list-fill-line, var(--fs-list-line, #e7e7e7));
+      }
 
-        &:last-child {
-          --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
-          --fs-list-row-line-x: 0%;
-        }
+      .fs-list-row-highlight & {
+        $hovered: 'tr.fs-list-row:not(.fs-list-row-group):not(.fs-list-row-group-footer):hover';
 
-        &:first-child:last-child {
-          --fs-list-row-line-size: calc(100% - 2 * var(--fs-list-line-inset, 0px));
-          --fs-list-row-line-x: 50%;
+        :where(#{$hovered}, #{$hovered} + tr) > td {
+          --fs-list-row-line: var(--fs-list-fill-line, var(--fs-list-line, #e7e7e7));
         }
       }
 
