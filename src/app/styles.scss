@@ -3,6 +3,30 @@
 // on the page for whichever list version the app runs. A package or app that wants this
 // look puts <table fsListTable> on its table rather than compiling its own copy of these
 // rules, which would go stale the next time they change.
+
+// A fill across a row, $gap clear above it, stopping --fs-list-fill-inset short of the
+// list's sides with its ends rounded by --fs-list-fill-radius. It is a layer of its own
+// behind the row's cells: a row can't be rounded, and clipping the row to shape its fill
+// would cut off everything in it too (a button's hover circle, a row action). The layer
+// hangs off the row's first cell, since Chrome lays a row's own ::before out as an extra
+// cell, and is placed against the row, which is its containing block. The row becomes a
+// stacking context only so the layer sits under its cells and over whatever is behind
+// the list.
+@mixin row-fill($fill, $gap: 0px) {
+  position: relative;
+  isolation: isolate;
+
+  > :first-child::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: $gap var(--fs-list-fill-inset, 0px) 0;
+    border-radius: var(--fs-list-fill-radius, 0px);
+    background: $fill;
+    pointer-events: none;
+  }
+}
+
 @mixin table() {
   .fs-list-table {
     border-spacing: 0;
@@ -105,15 +129,36 @@
     }
   }
 
-  // The line style. Two tokens place it in its card or page; unset, it looks as it always has:
-  //   --fs-list-inset       how far the first and last columns sit in from the list's sides (8px)
-  //   --fs-list-line-inset  how far in from the sides the row lines start and stop (0)
-  // Both are read with a fallback, never declared on the list, so a card or page around
+  // The line style. These tokens place it in its card or page and give it fills; unset, it
+  // looks as it always has:
+  //   --fs-list-inset        how far the first and last columns sit in from the list's sides (8px)
+  //   --fs-list-line-inset   how far in from the sides the row lines start and stop (0)
+  //   --fs-list-fill-inset   how far the fills (title bar, group band, hovered row) stop short
+  //                          of the list's sides (0)
+  //   --fs-list-fill-radius  how far the fills' ends are rounded (0)
+  //   --fs-list-head-fill    a bar behind the column titles (none)
+  //   --fs-list-group-fill   a band behind a group's heading row (none)
+  //   --fs-list-group-gap    room left clear above a group's band, so one group stands apart
+  //                          from the last (0)
+  // All are read with a fallback, never declared on the list, so a card or page around
   // the list can set them for every list inside it.
   .fs-list-table.style-line,
   .fs-list-table:not(.style-card):not(.style-basic) {
     // Each cell keeps a border of its own, which a painted line can stop short of
     border-collapse: separate;
+  }
+
+  // A group's band leaves its gap clear above it, and its cells take the gap on top of
+  // their padding so the group's name stays centred in what shows. As weak as the cells'
+  // own 8px, which it adds to, so an app's padding for its cells still wins.
+  .fs-list-table:where(.style-line, :not(.style-card):not(.style-basic)) tbody tr:where(.fs-list-row-group) > td {
+    padding-top: calc(8px + var(--fs-list-group-gap, 0px));
+  }
+
+  // The row under the pointer, when the list lights it (rowHoverHighlight, on by default).
+  // Group headers and footers never light, as in fs-list's other styles.
+  .fs-list-row-highlight .fs-list-table:where(.style-line, :not(.style-card):not(.style-basic)) tbody tr.fs-list-row:not(.fs-list-row-group):not(.fs-list-row-group-footer):hover {
+    @include row-fill(var(--fs-list-row-hover, #f6f6f6));
   }
 
   // The first and last columns' inset. :where() keeps these as weak as the cells' own
@@ -182,6 +227,15 @@
         background-size: var(--fs-list-row-line-size) 1px, var(--fs-list-row-line-size) 1px;
         background-position: var(--fs-list-row-line-x) 0, var(--fs-list-row-line-x) 100%;
       }
+    }
+
+    // The column titles' bar and a group's band
+    thead tr {
+      @include row-fill(var(--fs-list-head-fill, transparent));
+    }
+
+    tbody tr.fs-list-row-group {
+      @include row-fill(var(--fs-list-group-fill, transparent), var(--fs-list-group-gap, 0px));
     }
 
     .fs-list-container {

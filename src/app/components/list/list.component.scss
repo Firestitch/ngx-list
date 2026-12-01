@@ -266,7 +266,9 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
 
 :host(.fs-list-row-highlight) {
   ::ng-deep {
-    tbody {
+    // A card or basic list lights the hovered row's cells, which carry the card's shape; a
+    // line list lights it with a fill behind them (styles.scss), which can be inset and rounded
+    .fs-list-table:is(.style-card, .style-basic) tbody {
       // Group headers and group footers never highlight -- same as tfoot.
       .fs-list-row:not(.fs-list-row-group):not(.fs-list-row-group-footer):hover {
         .fs-list-col {
