@@ -43,8 +43,11 @@ td {
     }
   }
 
+  // The checkbox leads the row, so it sits the list's inset in from the side once an
+  // app sets one, as the first column would
   &.fs-list-col-selection {
     padding: 10px;
+    padding-left: var(--fs-list-inset, 10px);
     width: 1% !important;
   }
 

@@ -105,20 +105,82 @@
     }
   }
 
+  // The line style. Two tokens place it in its card or page; unset, it looks as it always has:
+  //   --fs-list-inset       how far the first and last columns sit in from the list's sides (8px)
+  //   --fs-list-line-inset  how far in from the sides the row lines start and stop (0)
+  // Both are read with a fallback, never declared on the list, so a card or page around
+  // the list can set them for every list inside it.
   .fs-list-table.style-line,
   .fs-list-table:not(.style-card):not(.style-basic) {
-    tbody {
-      td {
-        box-sizing: border-box;
-        border-top: 1px solid var(--fs-list-line, #e7e7e7);
-      }
-      
-      tr:first-child td {
-        border-color: var(--fs-list-line-strong, #c4c4c4);
+    // Each cell keeps a border of its own, which a painted line can stop short of
+    border-collapse: separate;
+  }
+
+  // The first and last columns' inset. :where() keeps these as weak as the cells' own
+  // 8px, which they follow, so a column with padding of its own (the checkbox column,
+  // a row's hover actions) keeps it.
+  .fs-list-table:where(.style-line, :not(.style-card):not(.style-basic)) {
+    thead tr th,
+    tbody tr td,
+    tfoot tr td {
+      &:where(:first-child) {
+        padding-left: var(--fs-list-inset, 8px);
       }
 
+      &:where(:last-child) {
+        padding-right: var(--fs-list-inset, 8px);
+      }
+    }
+  }
+
+  .fs-list-table.style-line,
+  .fs-list-table:not(.style-card):not(.style-basic) {
+
+    // A row's line is painted along the top of its cells rather than drawn as their
+    // border, so the first cell's can start, and the last cell's stop, the line inset in
+    // from the list's sides. The border stays, transparent, so a row is as tall as it was
+    // and the line lands on the same pixels the border did.
+    tbody {
+      td {
+        --fs-list-row-line: var(--fs-list-line, #e7e7e7);
+        --fs-list-row-line-size: 100%;
+        --fs-list-row-line-x: 0%;
+        box-sizing: border-box;
+        border-top: 1px solid transparent;
+        background-image: linear-gradient(var(--fs-list-row-line), var(--fs-list-row-line));
+        background-repeat: no-repeat;
+        background-origin: border-box;
+        background-size: var(--fs-list-row-line-size) 1px;
+        background-position: var(--fs-list-row-line-x) 0;
+
+        &:first-child {
+          --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
+          --fs-list-row-line-x: 100%;
+        }
+
+        &:last-child {
+          --fs-list-row-line-size: calc(100% - var(--fs-list-line-inset, 0px));
+          --fs-list-row-line-x: 0%;
+        }
+
+        &:first-child:last-child {
+          --fs-list-row-line-size: calc(100% - 2 * var(--fs-list-line-inset, 0px));
+          --fs-list-row-line-x: 50%;
+        }
+      }
+
+      tr:first-child td {
+        --fs-list-row-line: var(--fs-list-line-strong, #c4c4c4);
+      }
+
+      // The last row closes the list with a second, strong line along its foot
       tr:last-child td {
-        border-bottom: 1px solid var(--fs-list-line-strong, #c4c4c4);
+        border-bottom: 1px solid transparent;
+        background-image:
+          linear-gradient(var(--fs-list-row-line), var(--fs-list-row-line)),
+          linear-gradient(var(--fs-list-line-strong, #c4c4c4), var(--fs-list-line-strong, #c4c4c4));
+        background-size: var(--fs-list-row-line-size) 1px, var(--fs-list-row-line-size) 1px;
+        background-position: var(--fs-list-row-line-x) 0, var(--fs-list-row-line-x) 100%;
       }
     }
 
