@@ -64,6 +64,16 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
     }
 
     @media print {
+      // On paper a list is a plain table: the checkboxes, row actions, drag handles and
+      // pages are for the screen. Each is hidden in the head, rows and foot alike, so the
+      // columns left still line up.
+      .fs-list-col-selection,
+      .actions-col,
+      .drag-col,
+      fs-list-pagination {
+        display: none !important;
+      }
+
       .fs-list-row-group {
         page-break-after: avoid;
       }

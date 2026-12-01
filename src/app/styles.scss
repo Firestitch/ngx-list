@@ -34,6 +34,9 @@
     width: 100%;
     border-collapse: collapse;
     line-height: normal;
+    // --fs-list-numeric sets the cells' figures: tabular-nums makes every digit the same
+    // width, so figures line up down a column. Unset, the table takes the page's own.
+    font-variant-numeric: var(--fs-list-numeric, inherit);
 
     thead {
       display: table-header-group;
