@@ -198,6 +198,28 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
     margin-top: 7px;
   }
 
+  // --fs-list-gutter keeps the list's header (heading, filters, status), error, empty
+  // message and pages in from its sides, for a list that runs out past its content's
+  // edge: fs-card-bleed sets it to the card's inset, so their text lines up with the
+  // card's heading as the columns' does. Unset, 0.
+  .fs-list-header-container,
+  .fs-list-error,
+  .fs-list-no-results-container,
+  .fs-list-pagination {
+    padding-inline: var(--fs-list-gutter, 0px);
+  }
+
+  // The pages are a block of their own, so the gutter pads them rather than an empty
+  // line before them
+  .fs-list-pagination {
+    display: block;
+  }
+
+  // A list in one of this list's rows starts from its own sides again
+  .fs-list-table-container ::ng-deep fs-list {
+    --fs-list-gutter: 0px;
+  }
+
   .fs-list-table-container {
     width: 100%;
     overflow-x: auto;
