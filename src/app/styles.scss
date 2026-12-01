@@ -1,107 +1,138 @@
+// The look of every fs-list table: its cells, and the line, card and basic styles.
+// It is drawn once, by FsListTableComponent (@firestitch/list/table), which carries it
+// on the page for whichever list version the app runs. A package or app that wants this
+// look puts <table fsListTable> on its table rather than compiling its own copy of these
+// rules, which would go stale the next time they change.
+@mixin table() {
+  .fs-list-table {
+    border-spacing: 0;
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    line-height: normal;
 
-@mixin core() {
-  ::ng-deep {
-    .fs-list-table {
-      border-spacing: 0;
-      display: table;
-      width: 100%;
-      border-collapse: collapse;
-      line-height: normal;
+    thead {
+      display: table-header-group;
 
-      thead {
-        display: table-header-group;
+      th {
+        color: #999;
+        padding: 8px;
+        font-weight: normal;
+        color: rgba(143, 143, 143, 1);
+        font-size: 85%;
+        text-align: left;
+      }
+    }
 
-        th {
-          color: #999;
+    tbody {
+      display: table-row-group;
+      position: relative;
+    }
+
+    tbody,
+    thead,
+    tfoot{
+      tr{
+        display: table-row;
+
+        td {
+          display: table-cell;
           padding: 8px;
-          font-weight: normal;
-          color: rgba(143, 143, 143, 1);
-          font-size: 85%;
+          vertical-align: middle;
+          outline: none;
           text-align: left;
         }
       }
+    }
+      
+    &.style-card {
+      // Each cell keeps borders of its own: collapsed borders are shared between rows
+      // and can't be rounded, and the card rows below are drawn with both.
+      border-collapse: separate;
+      border-spacing: 0;
+
+      // Every band shares the card's horizontal padding. The head and foot sit outside
+      // the cards, so without this their cells -- the select-all checkbox above all,
+      // which has nothing but padding to place it -- land 8px inboard of the column
+      // they label.
+      thead th,
+      tbody td,
+      tfoot td {
+        padding: 8px 16px;
+      }
 
       tbody {
-        display: table-row-group;
-        position: relative;
-      }
-
-      tbody,
-      thead,
-      tfoot{
-        tr{
-          display: table-row;
-
+        tr {
           td {
-            display: table-cell;
-            padding: 8px;
-            vertical-align: middle;
-            outline: none;
-            text-align: left;
+            border: none !important;
           }
-        }
-      }
-        
-      &.style-card {
-        // Every band shares the card's horizontal padding. The head and foot sit outside
-        // the cards, so without this their cells -- the select-all checkbox above all,
-        // which has nothing but padding to place it -- land 8px inboard of the column
-        // they label.
-        thead th,
-        tbody td,
-        tfoot td {
-          padding: 8px 16px;
-        }
 
-        tbody {
-          tr {
+          // Group header/footer rows keep the card padding so their content
+          // lines up with the cards, but get no card background.
+          //
+          // A card's gap and rounded ends are painted on its cells, never clipped off
+          // the row: a clip cuts off everything in the row as well, so a button's hover
+          // circle or a row action was cut at the card's edge. The gap is a transparent
+          // band above and below each cell that the fill stops short of, and the padding
+          // gives it back, so a row is as tall as before.
+          &:not(.fs-list-row-group-footer):not(.fs-list-row-group) {
+            $gap: 3px;
+            $radius: 10px;
+
             td {
-              border: none !important;
+              padding-top: 8px - $gap;
+              padding-bottom: 8px - $gap;
+              border-top: $gap solid transparent !important;
+              border-bottom: $gap solid transparent !important;
+              background-clip: padding-box;
+              background-color: var(--fs-list-card-row, #fafafa);
             }
 
-            // Group header/footer rows keep the card padding so their content
-            // lines up with the cards, but get no card background.
-            &:not(.fs-list-row-group-footer):not(.fs-list-row-group) {
-              clip-path: xywh(0 3px 100% calc(100% - 6px) round 10px);
+            // A corner is rounded at the border's outer edge, so it is taller by the gap
+            // to leave the fill's own corners a true 10px
+            td:first-child {
+              border-top-left-radius: $radius $radius + $gap;
+              border-bottom-left-radius: $radius $radius + $gap;
+            }
 
-              td {
-                background-color: var(--fs-list-card-row, #fafafa);
-              }
+            td:last-child {
+              border-top-right-radius: $radius $radius + $gap;
+              border-bottom-right-radius: $radius $radius + $gap;
             }
           }
         }
       }
     }
+  }
 
-    .fs-list-table.style-line,
-    .fs-list-table:not(.style-card):not(.style-basic) {
-      tbody {
-        td {
-          box-sizing: border-box;
-          border-top: 1px solid var(--fs-list-line, #e7e7e7);
-        }
-        
-        tr:first-child td {
-          border-color: var(--fs-list-line-strong, #c4c4c4);
-        }
-
-        tr:last-child td {
-          border-bottom: 1px solid var(--fs-list-line-strong, #c4c4c4);
-        }
+  .fs-list-table.style-line,
+  .fs-list-table:not(.style-card):not(.style-basic) {
+    tbody {
+      td {
+        box-sizing: border-box;
+        border-top: 1px solid var(--fs-list-line, #e7e7e7);
+      }
+      
+      tr:first-child td {
+        border-color: var(--fs-list-line-strong, #c4c4c4);
       }
 
-      .fs-list-container {
-        &.has-dragging {
-          thead {
-            th {
-              border-color: var(--fs-list-line, #e7e7e7);
-            }
-          }
+      tr:last-child td {
+        border-bottom: 1px solid var(--fs-list-line-strong, #c4c4c4);
+      }
+    }
 
-          tbody {
-            tr:nth-child(2) td {
-              border-top: none;
-            }
+    .fs-list-container {
+      &.has-dragging {
+        thead {
+          th {
+            border-color: var(--fs-list-line, #e7e7e7);
+          }
+        }
+
+        tbody {
+          tr:nth-child(2) td {
+            border-top: none;
           }
         }
       }

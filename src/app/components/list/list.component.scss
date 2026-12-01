@@ -1,10 +1,7 @@
 @use '@angular/material' as mat;
 @use '@firestitch/style/variables' as fs-style-variables;
-@use '../../styles' as fs-list-table;
 
 @import '../../styles/mixins';
-
-@include fs-list-table.core();
 
 $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !default;
 

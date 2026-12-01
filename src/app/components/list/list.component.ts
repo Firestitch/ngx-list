@@ -6,6 +6,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 import { DrawerRef } from '@firestitch/drawer';
 import { FilterComponent, FilterHeadingDirective, FilterStatusBarDirective } from '@firestitch/filter';
+import { FsListTableComponent } from '@firestitch/list/table';
 import { FsMessageModule } from '@firestitch/message';
 import { SelectionDialog } from '@firestitch/selection';
 
@@ -73,6 +74,7 @@ const DEFAULT_ERROR_MESSAGE = 'There was a problem loading the list';
     FilterStatusBarDirective,
     FilterHeadingDirective,
     FsStatusComponent,
+    FsListTableComponent,
     FsListContentInitDirective,
     FsHeadComponent,
     FsBodyComponent,

@@ -8,6 +8,7 @@ import {
   IFilterConfigItem,
   IFilterSavedFiltersConfig,
 } from '@firestitch/filter';
+import { FsListTableStyle } from '@firestitch/list/table';
 import {
   FsSelectionActionSelected,
   FsSelectionDialogConfigAction,
@@ -94,7 +95,7 @@ export interface FsListConfig<TRow = any> {
   filterInit?: ChangeFn;
   filterChange?: ChangeFn;
   reload?: boolean;
-  style?: 'line' | 'card' | 'basic';
+  style?: FsListTableStyle;
   autoReload?: FsFilterAutoReload;
 }
 

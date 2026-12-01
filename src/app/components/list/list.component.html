@@ -51,14 +51,9 @@
       <div class="fs-list-table-container">
         @if (!firstLoad && listData.length > 0 && !list.emptyStateEnabled) {
           <table
-            class="fs-list-table"
             role="grid"
-            [fsListContentInit]="list.afterContentInit"
-              [ngClass]="{
-                'style-card': list.style === 'card',
-                'style-basic': list.style === 'basic',
-                'style-line': (list.style || 'line') === 'line'
-              }">
+            [fsListTable]="list.style"
+            [fsListContentInit]="list.afterContentInit">
             @if (showHead) {
               <thead
                 fs-list-head

@@ -4,6 +4,9 @@
     "paths": {
       "@firestitch/list": [
         "src/public_api.ts"
+      ],
+      "@firestitch/list/table": [
+        "src/table/public_api.ts"
       ]
     }
   }
