@@ -1,4 +1,4 @@
-import { NgClass } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { FsRowComponent } from '../../body/row/row.component';
@@ -13,6 +13,7 @@ import { FsFooterCellComponent } from './footer-cell/footer-cell.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    AsyncPipe,
     FsFooterCellComponent,
     NgClass,
   ],

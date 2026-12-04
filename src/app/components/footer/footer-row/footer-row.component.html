@@ -1,7 +1,8 @@
 @if (leftDragDropEnabled) {
   <td class="fs-list-col drag-col"></td>
 }
-@if (selection) {
+<!-- Selection: only while the rows show their checkboxes, so each total stays under its own column -->
+@if (selection && (selection.enabled$ | async)) {
   <td class="fs-list-col fs-list-col-selection"></td>
 }
 @for (column of columns; track column.uid) {
@@ -19,6 +20,9 @@
 }
 <!-- Drag -->
 @if (rightDragDropEnabled) {
+  <td class="fs-list-col drag-col"></td>
+}
+<!-- Row Actions: an empty cell under the rows' menus, so the last total keeps its column's padding and the line over the totals runs the list's full width -->
+@if (hasRowActions && !(reorderEnabled && reorderStrategy === ReorderStrategy.Manual)) {
   <td class="fs-list-col actions-col"></td>
 }
-<!-- Row Actions -->
