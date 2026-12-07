@@ -14,6 +14,7 @@ import { LoadMoreComponent } from '../load-more/load-more.component';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { ManualReorderComponent } from '../reorder/manual/manual.component';
 import { ToggleReorderComponent } from '../reorder/toggle/toggle.component';
+import { ResizeComponent } from '../resize/resize.component';
 import { RestoreComponent } from '../restore/restore.component';
 import { SelectionReorderComponent } from '../selection-reorder/selection-reorder.component';
 import { SelectionComponent } from '../selection/selection.component';
@@ -29,6 +30,7 @@ import { StyleComponent } from '../style/style.component';
   imports: [
     FsExampleModule,
     KitchenSinkComponent,
+    ResizeComponent,
     BreakpointsComponent,
     GroupsComponent,
     FiltersComponent,

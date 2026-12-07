@@ -27,6 +27,7 @@
         || (isGroupFooterRow() && column.groupFooterConfigs.classesString)
         || (!isGroupFooterRow() && column.cellConfigs.classesString)"
       [ngClass]="{ 'primary-col': isFirst }"
+      [class.fs-list-col-sized]="column.resizedWidth() !== null"
       [attr.colspan]="(isGroupRow() && column.groupHeaderConfigs.colspan)
         || (isGroupFooterRow() && column.groupFooterConfigs.colspan)
         || column.cellConfigs.colspan"

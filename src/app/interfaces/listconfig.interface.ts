@@ -68,6 +68,12 @@ export interface FsListConfig<TRow = any> {
   filterConfig?: Partial<FilterConfig>;
   savedFilters?: IFilterSavedFiltersConfig;
   persist?: FsListPersitance;
+  /**
+   * Lets a person drag a column heading's right edge to make the column wider or narrower,
+   * and keeps the widths in the browser so the list looks the same next time. Kept apart
+   * from `persist`: widths are saved even when filters, paging and sorting are not.
+   */
+  resize?: FsListResize;
   rowActions?: (FsListRowActionGroup | FsListRowAction)[];
   rowActionsHover?: boolean;
   rowClass?: (row: TRow, options?: FsListRowClassOptions) => string;
@@ -360,6 +366,19 @@ export interface FsListPersistanceConfig {
 }
 
 export type FsListPersitance = boolean | FsListPersistanceConfig;
+
+export interface FsListResizeConfig {
+  /**
+   * What the saved widths are kept under. Give one when the same list appears in more than
+   * one place and should share its widths, or when two lists on one page share their column
+   * names. Without it a list is known by its page and its column names, or, in a dialog or
+   * drawer, by its column names alone, so it keeps its widths wherever the dialog opens.
+   * Defaults to `persist.name` when that is set.
+   */
+  name?: string;
+}
+
+export type FsListResize = boolean | FsListResizeConfig;
 export type FsListStateValidationFn = (filters: any, rows: FsListAbstractRow[]) => boolean;
 export type FsListFetchFn<TRow = any> =
   (query: Record<string, any>, options: FsListFetchOptions) =>

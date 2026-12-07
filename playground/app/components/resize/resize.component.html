@@ -1,0 +1,177 @@
+<p class="hint">
+  Drag the right edge of a column heading to make it wider or narrower. Double-click the edge to give
+  the column back its own width. Once a column has a width,
+  <b>
+    Reset column widths
+  </b>
+  is in the
+  list's &#8942; menu, beside Columns. Reload the page and the widths are kept. Status is
+  <code>
+    [resizable]="false"
+  </code>
+  .
+  Below 700px the list swaps to a two-column set, sized apart from the desktop one.
+</p>
+<fs-list [config]="config">
+  <fs-list-column
+      name="name"
+      title="Name"
+      [sortable]="true">
+    <ng-template
+        fs-list-cell
+        let-row="row">
+      <a>
+        {{ row.name }}
+      </a>
+    </ng-template>
+  </fs-list-column>
+  <fs-list-column
+    name="email"
+    title="Email">
+  </fs-list-column>
+  <fs-list-column
+      name="website"
+      title="Landing page">
+    <ng-template
+        fs-list-cell
+        let-row="row">
+      <a
+          target="_blank"
+          [href]="row.website">
+        {{ row.website }}
+      </a>
+    </ng-template>
+  </fs-list-column>
+  <fs-list-column
+    name="company"
+    title="Company">
+  </fs-list-column>
+  <fs-list-column
+    name="city"
+    title="City">
+  </fs-list-column>
+  <fs-list-column
+    name="status"
+    title="Status">
+  </fs-list-column>
+  <fs-list-column
+      name="amount"
+      title="Amount"
+      align="right">
+    <ng-template
+        fs-list-cell
+        let-row="row">
+      {{ row.amount | currency }}
+    </ng-template>
+    <ng-template fs-list-footer>
+      {{ total | currency }}
+    </ng-template>
+  </fs-list-column>
+  <fs-list-breakpoint [maxWidth]="700">
+    <fs-list-column
+        name="name"
+        title="Customer">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        <div>
+          {{ row.name }}
+        </div>
+        <div class="small">
+          {{ row.email }}
+        </div>
+      </ng-template>
+    </fs-list-column>
+    <fs-list-column
+      name="amount"
+      title="Amount"
+      align="right">
+    </fs-list-column>
+  </fs-list-breakpoint>
+</fs-list>
+<h3>
+  Grouped, with the list tokens set
+</h3>
+<p class="hint">
+  <code>
+    resize: &#123; name: 'resize-grouped' &#125;
+  </code>
+  keeps this list's widths apart from the one above.
+  Insets, a title bar, group bands and a line over the totals come from
+  <code>
+    --fs-list-*
+  </code>
+  tokens.
+</p>
+<div class="tokens">
+  <fs-list [config]="groupedConfig">
+    <fs-list-column
+        name="name"
+        title="Name">
+      <ng-template
+          fs-list-group-header
+          colspan="3"
+          let-group="group">
+        {{ group.company }}
+      </ng-template>
+      <ng-template
+          fs-list-group-footer
+          colspan="3">
+        Subtotal
+      </ng-template>
+    </fs-list-column>
+    <fs-list-column
+      name="website"
+      title="Landing page">
+    </fs-list-column>
+    <fs-list-column
+      name="city"
+      title="City">
+    </fs-list-column>
+    <fs-list-column
+        name="amount"
+        title="Amount"
+        align="right">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.amount | currency }}
+      </ng-template>
+      <ng-template
+          fs-list-group-footer
+          let-groupChildren="groupChildren">
+        {{ sum(groupChildren) | currency }}
+      </ng-template>
+    </fs-list-column>
+  </fs-list>
+</div>
+<h3>
+  In a dialog
+</h3>
+<p class="hint">
+  A dialog can open over any page, so a list in one is known by its column names alone and keeps its
+  widths wherever it opens (its key starts
+  <code>
+    dialog|
+  </code>
+  ).
+</p>
+<div class="buttons">
+  <button
+      mat-stroked-button
+      type="button"
+      (click)="openDialog()">
+    Open the list in a dialog
+  </button>
+  <button
+      mat-button
+      type="button"
+      (click)="showSaved()">
+    Show saved widths
+  </button>
+</div>
+@if (saved()) {
+  <pre class="saved">
+    {{ saved() }}
+  </pre>
+}

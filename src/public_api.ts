@@ -52,7 +52,7 @@ export { CellConfig } from './app/interfaces/cellconfig.interface';
 export {
   FsListAbstractRow, FsListAction, FsListActionSelected, FsListBreakpointsConfig, FsListCellConfig, FsListColumn, FsListColumnChangeFn, FsListColumnConfig, FsListColumnLoadFn, FsListConfig, FsListEmptyStateConfig, FsListFetchFn, FsListFetchOptions, FsListFetchSubscription, FsListFooterConfig, FsListGroupConfig, FsListHeaderConfig,
   FsListNoResultsConfig,
-  FsListReorderConfig, FsListReorderData, FsListReorderDoneCallback, FsListReorderMoveInGroupCallback, FsListReorderMovedCallback, FsListRestoreConfig, FsListRowAction, FsListRowActionFile, FsListRowActionFileFn, FsListRowActionGroup, FsListRowActionLink,
+  FsListReorderConfig, FsListReorderData, FsListResize, FsListResizeConfig, FsListReorderDoneCallback, FsListReorderMoveInGroupCallback, FsListReorderMovedCallback, FsListRestoreConfig, FsListRowAction, FsListRowActionFile, FsListRowActionFileFn, FsListRowActionGroup, FsListRowActionLink,
   FsListRowActionLinkFn, FsListRowClassOptions,
   FsListSelectionConfig,
   FsListSortsConfig, FsListStateValidationFn, FsListTrackByFn,

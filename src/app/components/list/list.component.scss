@@ -321,3 +321,108 @@ $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette) !defa
   }
 }
 
+
+// COLUMN RESIZING (resize: true). The handle is a heading's last 6px, found by
+// ResizeController from the pointer, not an element: an element would have to be placed
+// against its cell, and a placed cell breaks the fill a line list paints behind its heading
+// row from the row's first cell.
+//   --fs-list-resize-line         the line on a heading's edge under the pointer (--fs-list-line-strong)
+//   --fs-list-resize-line-active  the line while it is dragged, down the whole list (the primary color)
+:host ::ng-deep {
+  .fs-list-table {
+    thead th.fs-list-col-resize-hover,
+    thead th.fs-list-col-resizing {
+      cursor: col-resize;
+    }
+
+    thead th.fs-list-col-resize-hover {
+      box-shadow: inset -2px 0 0 var(--fs-list-resize-line, var(--fs-list-line-strong, #c4c4c4));
+    }
+
+    // While a column is dragged its guide is the one line on the edge, heading included: a
+    // line of the heading's own beside it made the heading's part look thicker
+    thead th.fs-list-col-resizing {
+      box-shadow: none;
+    }
+
+    // A column dragged to a width keeps it, and every other column is laid out by its
+    // content as in any list. The width is the column's on screen, padding and all.
+    > thead > tr > th.fs-list-col-sized {
+      box-sizing: border-box;
+    }
+
+    // A table laid out by its content never makes a column narrower than what's in it, so a
+    // sized column's content mustn't count: its cells cut off what doesn't fit, and none of
+    // them holds the column open (a cell's max-width of 0 leaves it out of the column's
+    // width, which then comes from its heading's)
+    > thead > tr > th.fs-list-col-sized,
+    > tbody > tr > td.fs-list-col-sized,
+    > tfoot > tr > td.fs-list-col-sized {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    > tbody > tr > td.fs-list-col-sized,
+    > tfoot > tr > td.fs-list-col-sized {
+      max-width: 0;
+    }
+
+    // A sized column keeps to one line and ends what doesn't fit with an ellipsis. A
+    // group's heading row wraps as before: its name often runs across several columns.
+    > thead > tr > th.fs-list-col-sized,
+    > tbody > tr:not(.fs-list-row-group) > td.fs-list-col-sized,
+    > tfoot > tr > td.fs-list-col-sized {
+      white-space: nowrap;
+
+      // Lines a cell stacks in blocks of their own end in an ellipsis too
+      > :where(div, p) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    // A heading's title doesn't hold its column open either: its wrap takes no width of
+    // its own and fills the cell instead, which its title is cut off at
+    > thead > tr > th.fs-list-col-sized .wrap {
+      width: 0;
+      min-width: 100%;
+
+      .title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    > thead > tr > th.fs-list-col-sized.center .wrap {
+      justify-content: center;
+    }
+
+    > thead > tr > th.fs-list-col-sized.right .wrap {
+      justify-content: flex-end;
+    }
+  }
+
+  .fs-list-table-container.fs-list-resizing {
+    position: relative;
+  }
+
+  .fs-list-resize-guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    z-index: 2;
+    background: var(--fs-list-resize-line-active, #{$primary-color});
+    pointer-events: none;
+  }
+}
+
+// While a column is dragged the pointer can be anywhere on the page
+::ng-deep html.fs-list-column-resizing {
+  &,
+  * {
+    cursor: col-resize !important;
+    user-select: none !important;
+  }
+}

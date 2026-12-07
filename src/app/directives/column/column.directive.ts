@@ -97,6 +97,15 @@ export class FsListColumnDirective {
     this._columnAttributes.customizable = value;
   }
 
+  /**
+   * In a list with `resize` on, `false` keeps this column at its own width: no handle on
+   * its heading's edge
+   */
+  @Input()
+  public set resizable(value: boolean) {
+    this._columnAttributes.resizable = value;
+  }
+
   @Input()
   public set sortable(value: boolean) {
     this._columnAttributes.sortable = value;

@@ -78,6 +78,11 @@ export class ColumnsController {
     return this._renderedColumnsShared$;
   }
 
+  /** Every column set: the breakpoint sets, ascending, then the base set. */
+  public get sets(): ColumnSet[] {
+    return this._sets.slice();
+  }
+
   public get activeSet(): ColumnSet {
     return this._active;
   }

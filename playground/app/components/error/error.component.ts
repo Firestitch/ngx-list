@@ -36,6 +36,7 @@ export class ErrorComponent implements OnInit {
 
   public ngOnInit(): void {
     this.config = {
+      queryParam: false,
       filters: [
         {
           name: 'keyword',

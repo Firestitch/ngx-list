@@ -19,6 +19,7 @@
       (click)="$event.stopPropagation(); sortBy(column)"
       [column]="column"
       [class.sorting]="column.sortIndicated && column.sortSource.sortable"
+      [class.fs-list-col-sized]="column.resizedWidth() !== null"
       [ngClass]="column.headerConfigs.classesArray"
       [attr.colspan]="column.headerConfigs.colspan"
       [attr.width]="column.width">

@@ -13,6 +13,7 @@
       [row]="row()"
       [rowIndex]="rowIndex"
       [ngClass]="column.footerConfigs.classesArray"
+      [class.fs-list-col-sized]="column.resizedWidth() !== null"
       [attr.colspan]="column.footerConfigs.colspan"
       [attr.width]="column.width">
     </td>

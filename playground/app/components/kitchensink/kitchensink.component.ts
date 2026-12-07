@@ -98,6 +98,7 @@ export class KitchenSinkComponent implements OnInit {
       persist: {
         name: 'kitchensink',
       },
+      resize: true,
       queryParam: true,
       paging: {
         limit: 5,

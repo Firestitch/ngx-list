@@ -1,4 +1,4 @@
-import { QueryList, TemplateRef } from '@angular/core';
+import { QueryList, signal, TemplateRef } from '@angular/core';
 
 import { BehaviorSubject, Observable } from 'rxjs';
 
@@ -55,6 +55,12 @@ export class Column {
    */
   public baseColumn: Column | null = null;
 
+  /**
+   * The width in px a person dragged this column to, or null while it takes its own.
+   * Each set's columns keep their own, so a breakpoint set is sized apart from the desktop.
+   */
+  public readonly resizedWidth = signal<number | null>(null);
+
   private _attributes: ColumnAttributes;
   private _defaultDirection: 'asc' | 'desc';
   private _ordered$ = new BehaviorSubject<boolean>(false);
@@ -95,6 +101,17 @@ export class Column {
 
   public get width(): string {
     return this._attributes.width;
+  }
+
+  /**
+   * Whether a person can drag this column wider or narrower. Only a named column can, since
+   * its width is saved under its name, and never one whose heading spans other columns.
+   */
+  public get resizable(): boolean {
+    return this._attributes.resizable
+      && !!this.name
+      && !this.headerColspanned
+      && !(Number(this.headerConfigs.colspan) > 1);
   }
 
   public set sortable(value: boolean) {

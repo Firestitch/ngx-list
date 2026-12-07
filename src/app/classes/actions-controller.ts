@@ -11,6 +11,7 @@ export class ActionsController {
 
   private _actions: FsListAction[] = [];
   private _reorderAction: FsListAction;
+  private _resetWidthsAction: FsListAction;
   private _doneAction: FsListAction;
 
   private _destroy$ = new Subject<void>();
@@ -40,6 +41,21 @@ export class ActionsController {
     if (this._reorderAction) {
       this._actions.unshift(this._reorderAction);
     }
+
+    if (this._resetWidthsAction) {
+      this._actions.push(this._resetWidthsAction);
+    }
+  }
+
+  /** The list's own "Reset column widths", kept last whatever actions the list is given */
+  public addResetWidthsAction(action: FsListAction) {
+    this._actions.push(action);
+    this._resetWidthsAction = action;
+  }
+
+  /** Re-run each action's `show`, for an action whose answer has changed */
+  public updateActionsVisibility(): void {
+    this._filterRef?.updateActionsVisibility();
   }
 
   public addReorderAction(action: FsListAction) {

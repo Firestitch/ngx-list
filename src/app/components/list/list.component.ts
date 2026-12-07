@@ -11,7 +11,7 @@ import { FsMessageModule } from '@firestitch/message';
 import { SelectionDialog } from '@firestitch/selection';
 
 import { Observable, Subject } from 'rxjs';
-import { delay, filter, skip, take, takeUntil } from 'rxjs/operators';
+import { delay, filter, skip, take, takeUntil, tap } from 'rxjs/operators';
 
 import { cloneDeep, mergeWith } from 'lodash-es';
 
@@ -19,6 +19,7 @@ import { BreakpointController } from '../../classes/breakpoint-controller';
 import { List } from '../../classes/list-controller';
 import { PersistanceController } from '../../classes/persistance-controller';
 import { ReorderController } from '../../classes/reorder-controller';
+import { ResizeController } from '../../classes/resize-controller';
 import { SelectionController } from '../../classes/selection-controller';
 import {
   FsListHeadingDirective,
@@ -65,6 +66,7 @@ const DEFAULT_ERROR_MESSAGE = 'There was a problem loading the list';
     PersistanceController,
     ReorderController,
     BreakpointController,
+    ResizeController,
   ],
   standalone: true,
   imports: [
@@ -158,6 +160,7 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
   private _route = inject(ActivatedRoute);
   private _persistance = inject(PersistanceController);
   private _breakpoints = inject(BreakpointController);
+  private _resize = inject(ResizeController);
 
   @ViewChild(FilterComponent)
   public set filterReference(component) {
@@ -271,6 +274,7 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
       this.columnTemplates,
       this.breakpointDirectives?.toArray() ?? [],
     );
+    this._resize.restore(this.list.columns);
 
     this._propagateCellRowTypeAnchors();
     this._cdRef.markForCheck();
@@ -494,6 +498,11 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
     }
 
     this._updateCustomizeAction(listConfig.actions);
+    this._resize.init(
+      listConfig.resize,
+      typeof listConfig.persist === 'object' ? listConfig.persist.name : null,
+      this.inDialog,
+    );
 
     // Before the List is built: initializeColumns reads the already-active breakpoint so
     // the first paint uses the right set instead of flashing the desktop columns.
@@ -511,6 +520,7 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
     );
 
     this.rowHoverHighlight = this.list.rowHoverHighlight;
+    this._initResize();
 
     // A new List brings a new filter, so the previous readiness must not carry over.
     this._filterParamsReady = false;
@@ -545,6 +555,32 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
       .subscribe(() => {
         this._cdRef.markForCheck();
       });
+  }
+
+  /**
+   * A list that resizes offers "Reset column widths" in its menu, shown only while a column
+   * has a width of its own
+   */
+  private _initResize() {
+    if (!this._resize.enabled) {
+      return;
+    }
+
+    this.list.actions.addResetWidthsAction({
+      label: 'Reset column widths',
+      menu: true,
+      primary: false,
+      show: () => this._resize.hasWidths,
+      click: () => this._resize.reset(),
+    });
+
+    this._resize.changes$
+      .pipe(
+        tap(() => this.list.actions.updateActionsVisibility()),
+        takeUntil(this.list.destroy$),
+        takeUntil(this._destroy),
+      )
+      .subscribe();
   }
 
   /**

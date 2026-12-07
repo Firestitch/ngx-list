@@ -51,6 +51,7 @@ export class ManualReorderComponent implements OnInit {
     this.config = {
       status: true,
       persist: false,
+      queryParam: false,
       heading: 'Reorder',
       subheading: 'With Manual strategy and positioned to right',
       reorder: {

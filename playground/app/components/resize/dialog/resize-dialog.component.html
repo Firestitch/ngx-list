@@ -1,0 +1,33 @@
+<fs-dialog>
+  <fs-dialog-title>Customers</fs-dialog-title>
+  <mat-dialog-content>
+    <fs-list [config]="config">
+      <fs-list-column
+          name="name"
+          title="Name">
+      </fs-list-column>
+      <fs-list-column
+          name="email"
+          title="Email">
+      </fs-list-column>
+      <fs-list-column
+          name="website"
+          title="Landing page">
+      </fs-list-column>
+      <fs-list-column
+          name="city"
+          title="City">
+      </fs-list-column>
+      <fs-list-column
+          name="amount"
+          title="Amount"
+          align="right">
+        <ng-template
+            fs-list-cell
+            let-row="row">
+          {{ row.amount | currency }}
+        </ng-template>
+      </fs-list-column>
+    </fs-list>
+  </mat-dialog-content>
+</fs-dialog>

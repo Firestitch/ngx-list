@@ -8,6 +8,7 @@ export class ColumnAttributes {
   private _tooltip: string;
   private _name: string;
   private _customizable = true;
+  private _resizable = true;
   private _sortable: boolean;
   private _sortableDefault: boolean;
   private _direction$ = new ColumnAsyncAttribute(null);
@@ -54,6 +55,15 @@ export class ColumnAttributes {
 
   public get customizable(): boolean {
     return this._customizable;
+  }
+
+  // resizable: whether a list that resizes lets this column be dragged wider or narrower
+  public set resizable(value: boolean) {
+    this._resizable = value;
+  }
+
+  public get resizable(): boolean {
+    return this._resizable;
   }
 
   // sortable
