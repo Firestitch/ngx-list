@@ -113,13 +113,24 @@ export class ExternalParamsController {
   }
 
   private _restorePaginationParams(values: ExternalQueryPagination) {
-    if (values?.page) {
-      this._externalParams.page = +values.page;
+    const page = this._getPagingNumber(values?.page);
+    if (page) {
+      this._externalParams.page = page;
     }
 
-    if (values?.limit) {
-      this._externalParams.limit = +values.limit;
+    const limit = this._getPagingNumber(values?.limit);
+    if (limit) {
+      this._externalParams.limit = limit;
     }
+  }
+
+  // A page or limit restored from the address or from saved state counts only when it is a
+  // whole number of 1 or more. Anything else (-1, 0, 2.5, abc) is ignored, so the list keeps
+  // its default rather than sending a value the server refuses.
+  private _getPagingNumber(value: string | number): number | null {
+    const number = Number(value);
+
+    return Number.isInteger(number) && number > 0 ? number : null;
   }
 
   private _restoreSortingParams(values: ExternalQuerySorting) {
