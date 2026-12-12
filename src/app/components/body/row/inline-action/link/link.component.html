@@ -1,0 +1,50 @@
+@switch (rowAction.type) {
+  @case ('basic') {
+    <a
+        mat-button
+        [routerLink]="link.link"
+        [queryParams]="link.queryParams">
+      <fs-list-row-inline-button-content
+        [rowAction]="rowAction"
+        [row]="row"
+        (fileSelect)="fileSelected($event)">
+      </fs-list-row-inline-button-content>
+    </a>
+  }
+  @case ('raised') {
+    <a
+        mat-raised-button
+        [routerLink]="link.link"
+        [queryParams]="link.queryParams">
+      <fs-list-row-inline-button-content
+        [rowAction]="rowAction"
+        [row]="row"
+        (fileSelect)="fileSelected($event)">
+      </fs-list-row-inline-button-content>
+    </a>
+  }
+  @case ('fab') {
+    <a
+        mat-fab
+        [routerLink]="link.link"
+        [queryParams]="link.queryParams">
+      <fs-list-row-inline-button-content
+        [rowAction]="rowAction"
+        [row]="row"
+        (fileSelect)="fileSelected($event)">
+      </fs-list-row-inline-button-content>
+    </a>
+  }
+  @case ('mini-fab') {
+    <a
+        mat-mini-fab
+        [routerLink]="link.link"
+        [queryParams]="link.queryParams">
+      <fs-list-row-inline-button-content
+        [rowAction]="rowAction"
+        [row]="row"
+        (fileSelect)="fileSelected($event)">
+      </fs-list-row-inline-button-content>
+    </a>
+  }
+}

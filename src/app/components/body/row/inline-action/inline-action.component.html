@@ -22,16 +22,12 @@
             </fs-list-row-inline-button-content>
           </button>
         } @else {
-          <a
-              mat-button
-              [routerLink]="rowAction.routerLink.link"
-              [queryParams]="rowAction.routerLink.queryParams">
-            <fs-list-row-inline-button-content
-              [rowAction]="rowAction"
-              [row]="row"
-              (fileSelect)="fileSelected($event)">
-            </fs-list-row-inline-button-content>
-          </a>
+          <fs-list-row-inline-link
+            [rowAction]="rowAction"
+            [link]="rowAction.routerLink"
+            [row]="row"
+            (fileSelect)="fileSelected($event)">
+          </fs-list-row-inline-link>
         }
       }
       <!-- Raised button -->
@@ -50,16 +46,12 @@
             </fs-list-row-inline-button-content>
           </button>
         } @else {
-          <a
-              mat-raised-button
-              [routerLink]="rowAction.routerLink.link"
-              [queryParams]="rowAction.routerLink.queryParams">
-            <fs-list-row-inline-button-content
-              [rowAction]="rowAction"
-              [row]="row"
-              (fileSelect)="fileSelected($event)">
-            </fs-list-row-inline-button-content>
-          </a>
+          <fs-list-row-inline-link
+            [rowAction]="rowAction"
+            [link]="rowAction.routerLink"
+            [row]="row"
+            (fileSelect)="fileSelected($event)">
+          </fs-list-row-inline-link>
         }
       }
       <!-- Icon button -->
@@ -95,16 +87,12 @@
             </fs-list-row-inline-button-content>
           </button>
         } @else {
-          <a
-              mat-fab
-              [routerLink]="rowAction.routerLink.link"
-              [queryParams]="rowAction.routerLink.queryParams">
-            <fs-list-row-inline-button-content
-              [rowAction]="rowAction"
-              [row]="row"
-              (fileSelect)="fileSelected($event)">
-            </fs-list-row-inline-button-content>
-          </a>
+          <fs-list-row-inline-link
+            [rowAction]="rowAction"
+            [link]="rowAction.routerLink"
+            [row]="row"
+            (fileSelect)="fileSelected($event)">
+          </fs-list-row-inline-link>
         }
       }
       <!-- Mini Fab button -->
@@ -123,16 +111,12 @@
             </fs-list-row-inline-button-content>
           </button>
         } @else {
-          <a
-              mat-mini-fab
-              [routerLink]="rowAction.routerLink.link"
-              [queryParams]="rowAction.routerLink.queryParams">
-            <fs-list-row-inline-button-content
-              [rowAction]="rowAction"
-              [row]="row"
-              (fileSelect)="fileSelected($event)">
-            </fs-list-row-inline-button-content>
-          </a>
+          <fs-list-row-inline-link
+            [rowAction]="rowAction"
+            [link]="rowAction.routerLink"
+            [row]="row"
+            (fileSelect)="fileSelected($event)">
+          </fs-list-row-inline-link>
         }
       }
     }

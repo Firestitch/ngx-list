@@ -6,14 +6,10 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 import {
-  MatAnchor,
   MatButton,
-  MatFabAnchor,
   MatFabButton,
-  MatMiniFabAnchor,
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -26,6 +22,7 @@ import { RowAction } from '../../../../models/row-action.model';
 import { FsRowInlineButtonContentComponent } from './button-content/button-content.component';
 import { FsRowInlineIconButtonComponent } from './icon-button/icon-button.component';
 import { FsRowInlineIconLinkComponent } from './icon-link/icon-link.component';
+import { FsRowInlineLinkComponent } from './link/link.component';
 
 
 @Component({
@@ -36,18 +33,15 @@ import { FsRowInlineIconLinkComponent } from './icon-link/icon-link.component';
   standalone: true,
   imports: [
     NgClass,
-    MatAnchor,
-    RouterLink,
     MatButton,
     MatFabButton,
-    MatFabAnchor,
     MatMiniFabButton,
-    MatMiniFabAnchor,
     AsyncPipe,
     MatTooltip,
     FsRowInlineButtonContentComponent,
     FsRowInlineIconButtonComponent,
     FsRowInlineIconLinkComponent,
+    FsRowInlineLinkComponent,
   ],
 })
 export class FsRowInlineActionComponent {
