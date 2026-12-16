@@ -1,1 +1,1 @@
-export * from './api.interceptor';
+export * from './local-api.interceptor';

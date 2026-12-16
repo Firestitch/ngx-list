@@ -1,11 +1,11 @@
-import { Injector, enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
-import { FS_API_REQUEST_INTERCEPTOR, FsApiModule } from '@firestitch/api';
+import { FS_API_PRE_RESPONSE_INTERCEPTOR, FsApiModule } from '@firestitch/api';
 import { FsBadgeModule } from '@firestitch/badge';
 import { FsDateModule } from '@firestitch/date';
 import { FsDatePickerModule } from '@firestitch/datepicker';
@@ -23,7 +23,7 @@ import { FsListModule } from '../src/public_api';
 
 import { AppComponent } from './app/app.component';
 import { ExamplesComponent, NoResultsComponent, PagingComponent } from './app/components';
-import { ApiInterceptorFactory } from './app/interceptors';
+import { LocalApiInterceptorFactory } from './app/interceptors';
 import { environment } from './environments/environment';
 
 if (environment.production) {
@@ -49,9 +49,8 @@ bootstrapApplication(AppComponent, {
       useValue: { floatLabel: 'auto', appearance: 'outline' },
     },
     {
-      provide: FS_API_REQUEST_INTERCEPTOR,
-      useFactory: ApiInterceptorFactory,
-      deps: [Injector],
+      provide: FS_API_PRE_RESPONSE_INTERCEPTOR,
+      useFactory: LocalApiInterceptorFactory,
       multi: true,
     },
     provideAnimations(),
