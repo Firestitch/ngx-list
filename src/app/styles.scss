@@ -289,6 +289,16 @@
         background-size: var(--fs-list-row-line-size) 1px, var(--fs-list-row-line-size) 1px;
         background-position: var(--fs-list-row-line-x) 0, var(--fs-list-row-line-x) 100%;
       }
+
+      // A grouped list's groups stand on their own: no line between the column titles and
+      // the first group, and none closing the last. The lines inside the groups stay.
+      tr.fs-list-row-group:first-child td {
+        --fs-list-row-line: transparent;
+      }
+
+      tr.fs-list-row-group ~ tr:last-child td {
+        background-image: linear-gradient(var(--fs-list-row-line), var(--fs-list-row-line));
+      }
     }
 
     // The column titles' bar and a group's band

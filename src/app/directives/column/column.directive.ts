@@ -5,10 +5,12 @@ import {
   Input,
   QueryList,
   TemplateRef,
+  isDevMode,
 } from '@angular/core';
 
 // Directives
-import { CellConfig } from '../../interfaces';
+import { parseBreakpointWidth } from '../../classes/breakpoint-controller';
+import { CellConfig, FsListBreakpointWidth } from '../../interfaces';
 import { ColumnAttributes } from '../../models/column-attributes';
 import { FsListCellDirective } from '../cell/cell.directive';
 import { FsListFooterDirective } from '../footer/footer.directive';
@@ -74,6 +76,25 @@ export class FsListColumnDirective {
   @Input('show')
   public set visible(value: boolean) {
     this._columnAttributes.visible = value;
+  }
+
+  /**
+   * Drop this column at this width and narrower: a size name (`'xs'`, `'sm'`, `'md'`,
+   * `'lg'`) or px. The column stays in the sort menu and the customize dialog -- only the
+   * table stops rendering it.
+   */
+  @Input()
+  public set hideAt(value: FsListBreakpointWidth) {
+    this._columnAttributes.hideAt = this._parseWidth('hideAt', value);
+  }
+
+  /**
+   * The inverse of `hideAt`: render this column only at this width and narrower. For the
+   * compact cell that stands in for the columns a narrow list drops.
+   */
+  @Input()
+  public set showAt(value: FsListBreakpointWidth) {
+    this._columnAttributes.showAt = this._parseWidth('showAt', value);
   }
 
   @Input()
@@ -143,6 +164,20 @@ export class FsListColumnDirective {
   @Input('class')
   public set className(value: string | string[]) {
     this._columnAttributes.className = value;
+  }
+
+  private _parseWidth(input: string, value: FsListBreakpointWidth): number | null {
+    const width = parseBreakpointWidth(value);
+
+    // An empty binding just clears the input; anything else unparseable is a typo.
+    if (isDevMode() && width === null && value !== null && value !== undefined && value !== '') {
+      console.warn(
+        `[fs-list-column] Ignoring invalid ${input} "${value}". ` +
+        `Expected a size name or a pixel value, e.g. [${input}]="'sm'" or [${input}]="800".`,
+      );
+    }
+
+    return width;
   }
 
 }

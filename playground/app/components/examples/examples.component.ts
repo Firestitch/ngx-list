@@ -12,9 +12,9 @@ import { GroupsComponent } from '../groups/groups.component';
 import { KitchenSinkComponent } from '../kitchensink/kitchensink.component';
 import { LoadMoreComponent } from '../load-more/load-more.component';
 import { NoResultsComponent } from '../no-results/no-results.component';
-import { ManualReorderComponent } from '../reorder/manual/manual.component';
 import { ToggleReorderComponent } from '../reorder/toggle/toggle.component';
 import { ResizeComponent } from '../resize/resize.component';
+import { ResponsiveColumnsComponent } from '../responsive-columns/responsive-columns.component';
 import { RestoreComponent } from '../restore/restore.component';
 import { SelectionReorderComponent } from '../selection-reorder/selection-reorder.component';
 import { SelectionComponent } from '../selection/selection.component';
@@ -32,13 +32,13 @@ import { StyleComponent } from '../style/style.component';
     KitchenSinkComponent,
     ResizeComponent,
     BreakpointsComponent,
+    ResponsiveColumnsComponent,
     GroupsComponent,
     FiltersComponent,
     FiltersReadyComponent,
     RestoreComponent,
     SortableComponent,
     ToggleReorderComponent,
-    ManualReorderComponent,
     SelectionComponent,
     SelectionReorderComponent,
     LoadMoreComponent,

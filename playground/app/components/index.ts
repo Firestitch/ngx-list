@@ -13,6 +13,7 @@ export * from './paging';
 export * from './remove';
 export * from './reorder';
 export * from './resize';
+export * from './responsive-columns';
 export * from './selection';
 export * from './selection-reorder';
 export * from './sortable';

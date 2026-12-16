@@ -1,0 +1,119 @@
+<p class="hint">
+  Five columns on a wide screen, one at <code>xs</code>. Every desktop column carries
+  <code>[hideAt]</code>, and a compact <code>Summary</code> column carries the inverse,
+  <code>[showAt]="'xs'"</code>. There is no second set of columns to keep in step.
+  Narrow the container below. The "sorted by" menu in the status bar still offers every sortable
+  column at every width, and Columns still lists the ones the width has dropped.
+</p>
+<div class="fs-row.gap-sm.wrap controls">
+  @for (preset of presets; track preset.label) {
+    <button
+        mat-stroked-button
+        type="button"
+        (click)="width.set(preset.width)">
+      {{ preset.label }}
+    </button>
+  }
+  <input
+      #range
+      type="range"
+      min="320"
+      max="1920"
+      step="1"
+      [value]="width() ?? 1920"
+      (input)="setWidth(range.valueAsNumber)">
+  <span class="small">
+    Container: {{ widthLabel() }}
+  </span>
+</div>
+<div
+    class="frame"
+    [style.width.px]="width()">
+  <fs-list [config]="config">
+    <!-- Down to xs: from xs (599px) the Summary cell carries the name -->
+    <fs-list-column
+        name="name"
+        title="Name"
+        [sortable]="true"
+        [hideAt]="'xs'">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.name }}
+      </ng-template>
+    </fs-list-column>
+    <!-- Wider than sm (1023px) only -->
+    <fs-list-column
+        name="email"
+        title="Email"
+        [hideAt]="'sm'">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.email }}
+      </ng-template>
+    </fs-list-column>
+    <fs-list-column
+        name="status"
+        title="Status"
+        [sortable]="true"
+        [hideAt]="'xs'">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.status }}
+      </ng-template>
+    </fs-list-column>
+    <!-- Any px value works as well as a size name -->
+    <fs-list-column
+        name="amount"
+        title="Amount"
+        align="right"
+        [sortable]="true"
+        [hideAt]="800">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.amount | currency }}
+      </ng-template>
+    </fs-list-column>
+    <!-- Wider than md (1439px) only -->
+    <fs-list-column
+        name="date"
+        title="Date"
+        [sortable]="true"
+        [hideAt]="'md'">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        {{ row.date }}
+      </ng-template>
+    </fs-list-column>
+    <!--
+      The inverse: rendered only at xs and narrower, standing in for every column above.
+      No title, so at xs the header row goes away with the titled columns. Not customizable,
+      since on a wide screen it isn't there to show or hide.
+    -->
+    <fs-list-column
+        name="summary"
+        [customizable]="false"
+        [showAt]="'xs'">
+      <ng-template
+          fs-list-cell
+          let-row="row">
+        <div class="fs-column.gap-xs summary">
+          <div class="fs-row.gap-sm.justify-between">
+            <strong>{{ row.name }}</strong>
+            <span>{{ row.amount | currency }}</span>
+          </div>
+          <div class="small">
+            {{ row.status }} · {{ row.date }}
+          </div>
+          <div class="small">
+            {{ row.email }}
+          </div>
+        </div>
+      </ng-template>
+    </fs-list-column>
+  </fs-list>
+</div>

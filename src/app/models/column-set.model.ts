@@ -16,7 +16,13 @@ export class ColumnSet {
 
   public readonly columns: Column[] = [];
 
-  /** `columns` filtered by visibility -- the array the three bands iterate. */
+  /**
+   * `columns` filtered by the person's own visibility choice (customize dialog). Width
+   * plays no part, so this stays put while the list resizes.
+   */
+  public visible: Column[] = [];
+
+  /** `visible` filtered by each column's `hideAt` / `showAt` -- what the three bands iterate. */
   public rendered: Column[] = [];
 
   public hasHeader = false;
@@ -42,6 +48,15 @@ export class ColumnSet {
     return this.maxWidth === null;
   }
 
+  /**
+   * Whether this set applies at `activeWidth`, the narrowest threshold the list is at or
+   * below (null when wider than all). The base set applies everywhere, so with the sets
+   * ordered narrowest first and base last, the first set that applies is the one to use.
+   */
+  public appliesAt(activeWidth: number | null): boolean {
+    return this.isBase || (activeWidth !== null && activeWidth <= this.maxWidth);
+  }
+
   /** The media query this set activates at, or null for the base set. */
   public get media(): string | null {
     return this.maxWidth === null
@@ -50,23 +65,32 @@ export class ColumnSet {
   }
 
   /**
-   * Resolve everything that depends only on the declared columns, not on visibility.
-   * Called once, when the set is built.
+   * Resolve everything that depends only on the declared columns, not on visibility or
+   * width. Called once, when the set is built.
    */
   public resolve(): void {
     resolveColspans(this.columns);
 
-    this.hasHeader = this.columns
-      .some((column) => !!column.headerTemplate || !!column.title);
-    this.hasFooter = this.columns
-      .some((column) => !!column.footerTemplate);
-
-    this.update();
+    // Width-blind until the controller applies the active width right after.
+    this.update(null);
   }
 
-  /** Refresh the rendered array. Called whenever column visibility changes. */
-  public update(): void {
-    this.rendered = this.columns.filter((column) => column.visible);
+  /**
+   * Refresh `visible`, `rendered` and the header/footer flags. Called whenever column
+   * visibility or the width changes.
+   *
+   * The flags follow what renders, not what is declared: once a narrow list is down to a
+   * compact cell with no title, the titled columns it dropped must not keep an empty
+   * header row alive.
+   */
+  public update(activeWidth: number | null): void {
+    this.visible = this.columns.filter((column) => column.visible);
+    this.rendered = this.visible.filter((column) => column.renderedAt(activeWidth));
+
+    this.hasHeader = this.rendered
+      .some((column) => !!column.headerTemplate || !!column.title);
+    this.hasFooter = this.rendered
+      .some((column) => !!column.footerTemplate);
   }
 
 }

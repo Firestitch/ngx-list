@@ -5,20 +5,59 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
-import { FsListBreakpointsConfig } from '../interfaces';
+import {
+  FsListBreakpointSize,
+  FsListBreakpointsConfig,
+  FsListBreakpointWidth,
+} from '../interfaces';
 
 
 const DEFAULT_HYSTERESIS = 24;
 
+/** The `$break-*` scale from `@firestitch/style`, so a list and the app's own CSS agree. */
+export const FS_LIST_BREAKPOINT_SIZES: Record<FsListBreakpointSize, number> = {
+  xs: 599,
+  sm: 1023,
+  md: 1439,
+  lg: 1919,
+};
+
 /**
- * Decides which breakpoint column set is active for one list.
+ * Turn a size name or a px value into px. Accepts `'sm'`, `1000`, `'1000'` and `'1000px'`.
+ * Returns null for anything else, including an empty binding.
+ */
+export function parseBreakpointWidth(value: FsListBreakpointWidth | null | undefined): number | null {
+  if (value === null || value === undefined || value === '') {
+    return null;
+  }
+
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : null;
+  }
+
+  const size = FS_LIST_BREAKPOINT_SIZES[value.trim().toLowerCase() as FsListBreakpointSize];
+
+  if (size) {
+    return size;
+  }
+
+  const parsed = Number.parseInt(value, 10);
+
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+/**
+ * Decides which width threshold one list is at.
  *
- * Measures the list's own container by default -- a list rendered inside a dialog, drawer
- * or narrow flex column has a viewport width that lies about how much room it actually has.
- * `breakpoints: { container: false }` switches to viewport media queries via the CDK, which
- * costs no JS at all between thresholds.
+ * The thresholds are every `<fs-list-breakpoint [maxWidth]>` plus every column's `hideAt`
+ * and `showAt`. Measures the list's own container by default -- a list rendered inside a
+ * dialog, drawer or narrow flex column has a viewport width that lies about how much room it
+ * actually has. `breakpoints: { container: false }` switches to viewport media queries via
+ * the CDK, which costs no JS at all between thresholds.
  *
- * Emits the `maxWidth` of the narrowest matching set, or `null` when the base set applies.
+ * Emits the narrowest threshold the width is at or below, or `null` when it is wider than
+ * them all. That one number is enough for every consumer: a width is at or below threshold T
+ * exactly when the emitted value is non-null and <= T.
  */
 @Injectable()
 export class BreakpointController implements OnDestroy {
@@ -43,7 +82,7 @@ export class BreakpointController implements OnDestroy {
   private _observing$ = new Subject<void>();
   private _destroy$ = new Subject<void>();
 
-  /** The `maxWidth` of the active set, or null for the base set. */
+  /** The narrowest threshold the list is at or below, or null when it is wider than all. */
   public get active(): number | null {
     return this._active$.getValue();
   }
@@ -67,7 +106,7 @@ export class BreakpointController implements OnDestroy {
    * Re-registering tears down the previous observation.
    */
   public setBreakpoints(breakpoints: number[]): void {
-    this._breakpoints = [...breakpoints]
+    this._breakpoints = [...new Set(breakpoints)]
       .filter((value) => Number.isFinite(value))
       .sort((a, b) => a - b);
 

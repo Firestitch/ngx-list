@@ -16,6 +16,8 @@ export class ColumnAttributes {
   private _width: string;
   private _className: string | string[];
   private _visible$ = new ColumnAsyncAttribute(true);
+  private _hideAt: number | null = null;
+  private _showAt: number | null = null;
 
   constructor(attrs: { [key: string]: any } = {}) {
     this._init(attrs);
@@ -141,6 +143,24 @@ export class ColumnAttributes {
 
   public get visible$(): Observable<boolean> {
     return this._visible$.asObservable();
+  }
+
+  // hideAt: px width at and below which the column drops out, or null
+  public set hideAt(value: number | null) {
+    this._hideAt = value;
+  }
+
+  public get hideAt(): number | null {
+    return this._hideAt;
+  }
+
+  // showAt: px width above which the column drops out, or null
+  public set showAt(value: number | null) {
+    this._showAt = value;
+  }
+
+  public get showAt(): number | null {
+    return this._showAt;
   }
 
   private _init(attrs: { [key: string]: any }) {

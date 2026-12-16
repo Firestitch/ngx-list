@@ -38,6 +38,9 @@ export class ColumnsController {
   private _base: ColumnSet = new ColumnSet(null);
   private _active: ColumnSet = this._base;
 
+  /** The narrowest threshold the list is at or below, or null when wider than all. */
+  private _activeWidth: number | null = null;
+
   private _loadFn: FsListColumnLoadFn;
   private _changeFn: FsListColumnChangeFn;
   private _initFn: FsListColumnChangeFn;
@@ -62,7 +65,7 @@ export class ColumnsController {
   }
 
   public get visibleColumns(): Column[] {
-    return this._base.rendered;
+    return this._base.visible;
   }
 
   public get visibleColumns$(): Observable<Column[]> {
@@ -91,11 +94,20 @@ export class ColumnsController {
     return this._activeSetShared$;
   }
 
-  /** The `maxWidth` of every declared breakpoint set, ascending. */
+  /**
+   * Every width the list responds at, ascending: each breakpoint set's `maxWidth` and each
+   * column's `hideAt` / `showAt`, in any set.
+   */
   public get breakpoints(): number[] {
-    return this._sets
-      .filter((set) => !set.isBase)
-      .map((set) => set.maxWidth);
+    const widths = this._sets
+      .reduce<number[]>((acc, set) => [
+        ...acc,
+        ...(set.isBase ? [] : [set.maxWidth]),
+        ...set.columns.reduce<number[]>((thresholds, column) => [...thresholds, ...column.thresholds], []),
+      ], []);
+
+    return [...new Set(widths)]
+      .sort((a, b) => a - b);
   }
 
   public get columnsForDialog(): ColumnsColumn[] {
@@ -208,7 +220,8 @@ export class ColumnsController {
     // initial paint uses the right set rather than flashing the desktop columns.
     this._active = this._base;
     this._listenBreakpointChanges();
-    this._applyActiveSet(this._breakpoints?.active ?? null);
+    this._activeWidth = this._breakpoints?.active ?? null;
+    this._applyActiveSet();
 
     this.updateVisibleColumns();
     this._listenColumnVisibilityUpdates();
@@ -246,19 +259,23 @@ export class ColumnsController {
       return;
     }
 
-    this._sets.forEach((set) => set.update());
+    this._sets.forEach((set) => set.update(this._activeWidth));
 
-    this._visibleColumns$.next(this._base.rendered);
+    this._visibleColumns$.next(this._base.visible);
     this._renderedColumns$.next(this._active.rendered);
   }
 
   /**
-   * Switch to the set registered for `maxWidth`, or the base set when null.
+   * Apply a new width: switch to the narrowest set that covers it, and re-filter every
+   * set's `hideAt` / `showAt` columns. Always re-emits, since a width can change which
+   * columns render without changing the set.
+   *
+   * @param activeWidth the narrowest threshold the list is at or below, or null
    */
-  public setActiveBreakpoint(maxWidth: number | null): void {
-    if (this._applyActiveSet(maxWidth)) {
-      this.updateVisibleColumns();
-    }
+  public setActiveBreakpoint(activeWidth: number | null): void {
+    this._activeWidth = activeWidth;
+    this._applyActiveSet();
+    this.updateVisibleColumns();
   }
 
   /**
@@ -344,13 +361,12 @@ export class ColumnsController {
       }, []);
   }
 
-  /**
-   * @returns whether the active set actually changed
-   */
-  private _applyActiveSet(maxWidth: number | null): boolean {
-    let next = this._sets.find((set) => set.maxWidth === maxWidth) ?? this._base;
+  /** Point `_active` at the set for the current width, announcing it only when it changes. */
+  private _applyActiveSet(): void {
+    // Sets are ordered narrowest first with base last, so the first that applies wins.
+    let next = this._sets.find((set) => set.appliesAt(this._activeWidth)) ?? this._base;
 
-    next.update();
+    next.update(this._activeWidth);
 
     // A set that renders nothing would produce an empty table. Fall back to base.
     if (!next.isBase && !next.rendered.length) {
@@ -358,13 +374,11 @@ export class ColumnsController {
     }
 
     if (next === this._active) {
-      return false;
+      return;
     }
 
     this._active = next;
     this._activeSet$.next(next);
-
-    return true;
   }
 
   private _listenBreakpointChanges(): void {

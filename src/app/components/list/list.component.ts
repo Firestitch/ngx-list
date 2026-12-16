@@ -437,8 +437,9 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
   }
 
   /**
-   * The head band follows the active set's declared headers and nothing else: a set whose
-   * columns declare no header template and no title renders no `<thead>` at all, matching
+   * The head band follows the headers of the columns actually rendering and nothing else:
+   * when none of them declares a header template or a title -- a breakpoint set without
+   * headers, or a narrow width down to a `showAt` compact cell -- there is no `<thead>`, matching
    * how `<tfoot>` follows `hasFooter`. An empty header row is worse than none -- it draws a
    * rule and reserves height for labels that do not exist.
    *

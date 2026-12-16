@@ -7,6 +7,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { FsListConfig } from '@firestitch/list';
 import { FsStore } from '@firestitch/store';
 
+import { map } from 'rxjs/operators';
+
 import { FsListComponent } from '../../../../src/app/components/list/list.component';
 import { FsListBreakpointDirective } from '../../../../src/app/directives/breakpoint/breakpoint.directive';
 import { FsListCellDirective } from '../../../../src/app/directives/cell/cell.directive';
@@ -48,7 +50,7 @@ export class ResizeComponent {
     persist: false,
     queryParam: false,
     status: true,
-    paging: { limit: 10 },
+    paging: { limit: 3 },
     selection: { selectAll: true },
     actions: [
       { label: 'Columns', customize: true, primary: false },
@@ -71,7 +73,13 @@ export class ResizeComponent {
       compareBy: (group) => group.company,
       footer: () => true,
     },
-    fetch: () => fetchResizeRows({ limit: 16 }),
+    // Two of the four companies, four rows each: the first turns into the group's footer
+    fetch: () => fetchResizeRows({ limit: 16 })
+      .pipe(
+        map(({ data }) => ({
+          data: data.filter((row) => row.company === data[0].company || row.company === data[1].company),
+        })),
+      ),
   };
 
   private _dialog = inject(MatDialog);

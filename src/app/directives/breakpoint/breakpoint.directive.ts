@@ -6,6 +6,8 @@ import {
   isDevMode,
 } from '@angular/core';
 
+import { parseBreakpointWidth } from '../../classes/breakpoint-controller';
+import { FsListBreakpointWidth } from '../../interfaces';
 import { FsListColumnDirective } from '../column/column.directive';
 
 
@@ -34,6 +36,9 @@ import { FsListColumnDirective } from '../column/column.directive';
  *
  * Several sets can be stacked; the narrowest matching one wins.
  *
+ * When a narrow list only needs to drop a few columns, or swap them for one compact cell,
+ * `[hideAt]` / `[showAt]` on the base columns does it without a second set.
+ *
  * This is a real element rather than an attribute so that its columns are excluded from
  * `FsListComponent`'s `@ContentChildren(FsListColumnDirective)` for free -- Angular's
  * `descendants: false` query walks up through `<ng-container>` but stops at an element.
@@ -50,19 +55,18 @@ export class FsListBreakpointDirective {
 
   private _maxWidth: number = null;
 
-  /** Upper bound in px, inclusive. Accepts `1000`, `'1000'` or `'1000px'`. */
+  /**
+   * Upper bound, inclusive. A size name (`'xs'`, `'sm'`, `'md'`, `'lg'`, the
+   * `@firestitch/style` scale) or px as `1000`, `'1000'` or `'1000px'`.
+   */
   @Input()
-  public set maxWidth(value: number | string) {
-    const parsed = typeof value === 'number'
-      ? value
-      : Number.parseInt(value, 10);
-
-    this._maxWidth = Number.isFinite(parsed) ? parsed : null;
+  public set maxWidth(value: FsListBreakpointWidth) {
+    this._maxWidth = parseBreakpointWidth(value);
 
     if (isDevMode() && this._maxWidth === null) {
       console.warn(
         `[fs-list-breakpoint] Ignoring invalid maxWidth "${value}". ` +
-        'Expected a pixel value, e.g. [maxWidth]="1000".',
+        'Expected a size name or a pixel value, e.g. [maxWidth]="\'sm\'" or [maxWidth]="1000".',
       );
     }
   }

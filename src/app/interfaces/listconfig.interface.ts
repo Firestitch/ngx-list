@@ -316,7 +316,20 @@ export interface FsListColumnConfig {
 }
 
 /**
- * Controls how `<fs-list-breakpoint>` sets decide they are active.
+ * A named width, matching the `$break-*` scale in `@firestitch/style`:
+ * xs 599px, sm 1023px, md 1439px, lg 1919px.
+ */
+export type FsListBreakpointSize = 'xs' | 'sm' | 'md' | 'lg';
+
+/**
+ * A width a list responds at, inclusive: a named size, or px as `1000`, `'1000'` or `'1000px'`.
+ * `(string & {})` keeps the size names in autocomplete while still accepting a px string.
+ */
+export type FsListBreakpointWidth = FsListBreakpointSize | number | (string & {});
+
+/**
+ * Controls how `<fs-list-breakpoint>` sets and the `hideAt` / `showAt` columns decide what
+ * width the list is at.
  */
 export interface FsListBreakpointsConfig {
   /**

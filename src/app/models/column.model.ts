@@ -193,6 +193,37 @@ export class Column {
     return this.baseColumn ? !!this.sortable : true;
   }
 
+  public get hideAt(): number | null {
+    return this._attributes.hideAt;
+  }
+
+  public get showAt(): number | null {
+    return this._attributes.showAt;
+  }
+
+  /**
+   * Whether `hideAt` / `showAt` let this column render at `activeWidth` -- the narrowest
+   * threshold the list is at or below, or null when it is wider than every threshold.
+   *
+   * Independent of `visible`: that is the person's own choice from the customize dialog,
+   * persisted and sent as the `columns` fetch param, and a resize must change neither.
+   */
+  public renderedAt(activeWidth: number | null): boolean {
+    const atOrBelow = (threshold: number) => activeWidth !== null && activeWidth <= threshold;
+
+    if (this.hideAt !== null && atOrBelow(this.hideAt)) {
+      return false;
+    }
+
+    return this.showAt === null || atOrBelow(this.showAt);
+  }
+
+  /** Every width this column responds at, for the breakpoint controller to watch. */
+  public get thresholds(): number[] {
+    return [this.hideAt, this.showAt]
+      .filter((value) => value !== null);
+  }
+
   /**
    * Copy the TemplateRefs of slots this column left undeclared from `base`.
    *

@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.controls {
+  margin-bottom: 20px;
+}
+
+// Dashed edge so the container's width is visible while it is narrowed
+.frame {
+  max-width: 100%;
+  outline: 1px dashed rgba(0, 0, 0, .2);
+}
+
+.summary {
+  padding: 5px 0;
+}

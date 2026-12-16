@@ -36,7 +36,7 @@ export { FsListGroupHeaderDirective } from './app/directives/group-header/group-
 export { FsListHeaderDirective } from './app/directives/header/header.directive';
 
 // Models
-export { BreakpointController } from './app/classes/breakpoint-controller';
+export { BreakpointController, FS_LIST_BREAKPOINT_SIZES, parseBreakpointWidth } from './app/classes/breakpoint-controller';
 export { List } from './app/classes/list-controller';
 export { PaginationController } from './app/classes/pagination-controller';
 export { ReorderController, ReorderPosition, ReorderStrategy } from './app/classes/reorder-controller';
@@ -50,7 +50,7 @@ export { StyleConfig } from './app/models/styleConfig.model';
 // Interfaces
 export { CellConfig } from './app/interfaces/cellconfig.interface';
 export {
-  FsListAbstractRow, FsListAction, FsListActionSelected, FsListBreakpointsConfig, FsListCellConfig, FsListColumn, FsListColumnChangeFn, FsListColumnConfig, FsListColumnLoadFn, FsListConfig, FsListEmptyStateConfig, FsListFetchFn, FsListFetchOptions, FsListFetchSubscription, FsListFooterConfig, FsListGroupConfig, FsListHeaderConfig,
+  FsListAbstractRow, FsListAction, FsListActionSelected, FsListBreakpointSize, FsListBreakpointsConfig, FsListBreakpointWidth, FsListCellConfig, FsListColumn, FsListColumnChangeFn, FsListColumnConfig, FsListColumnLoadFn, FsListConfig, FsListEmptyStateConfig, FsListFetchFn, FsListFetchOptions, FsListFetchSubscription, FsListFooterConfig, FsListGroupConfig, FsListHeaderConfig,
   FsListNoResultsConfig,
   FsListReorderConfig, FsListReorderData, FsListResize, FsListResizeConfig, FsListReorderDoneCallback, FsListReorderMoveInGroupCallback, FsListReorderMovedCallback, FsListRestoreConfig, FsListRowAction, FsListRowActionFile, FsListRowActionFileFn, FsListRowActionGroup, FsListRowActionLink,
   FsListRowActionLinkFn, FsListRowClassOptions,
