@@ -212,6 +212,6 @@ export class ExternalParamsController {
         url.searchParams.set(name,data[name]);
       });
 
-    history.replaceState({}, null, url.pathname + url.search);
+    history.replaceState({}, null, url.pathname + url.search + url.hash);
   }
 }
