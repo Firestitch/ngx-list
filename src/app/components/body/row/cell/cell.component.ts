@@ -37,10 +37,10 @@ export class FsCellComponent implements OnInit, OnChanges, OnDestroy {
   /** Test hook (@firestitch/test): a cell; a head cell overrides it. */
   @HostBinding('attr.data-fs-part') public fsPart = 'cell';
 
-  /** Test hook: the column's name. */
+  /** Test hook: the column's name; its title when it has none, so every column can be read. */
   @HostBinding('attr.data-fs-column')
   public get fsColumn(): string | null {
-    return this.column?.name || null;
+    return this.column?.name || this.column?.title || null;
   }
 
   @Input() public column: Column;
