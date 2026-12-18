@@ -95,6 +95,28 @@ export class FsListComponent<TRow = any> implements OnInit, OnDestroy, AfterCont
 
   @HostBinding('class.fs-list') public classFsList = true;
 
+  /** Test hook (@firestitch/test, guide/fs-hooks.md): the component's kind. */
+  @HostBinding('attr.data-fs') public fsKind = 'list';
+
+  /** Test hook: the heading a person reads, for a page with more than one list. */
+  @HostBinding('attr.data-fs-name')
+  public get fsName(): string | null {
+    return this.list?.heading || null;
+  }
+
+  /**
+   * Test hook: loading until the first fetch has drawn its rows and while any later fetch
+   * is in flight, error after a fetch failed, else ready. A harness waits for it.
+   */
+  @HostBinding('attr.data-fs-state')
+  public get fsState(): 'loading' | 'ready' | 'error' {
+    if (!this.list || this.list.loading || (this.firstLoad && this.list.initialFetch)) {
+      return 'loading';
+    }
+
+    return this.list.fetchFailed ? 'error' : 'ready';
+  }
+
   @HostBinding('class.fs-list-row-highlight')
   public rowHoverHighlight: boolean;
 

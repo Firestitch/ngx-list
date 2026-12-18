@@ -150,6 +150,16 @@ export class List {
     return this._loading$.asObservable();
   }
 
+  /** True while a fetch is in flight: what the list's `data-fs-state` reads. */
+  public get loading(): boolean {
+    return this._loading$.getValue();
+  }
+
+  /** True while the last fetch ended in an error. */
+  public get fetchFailed(): boolean {
+    return this._fetchFailed$.getValue();
+  }
+
   /**
    * True while the last fetch ended in an error. The list renders its error message instead of
    * the table until the next fetch starts, so a failed reload can no longer fade the previous

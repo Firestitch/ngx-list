@@ -2,6 +2,7 @@
   @for (action of inlineRowActions; track trackByFn($index)) {
     <fs-list-row-inline-action
       class="row-inline-action row-inline-action-{{action.type}}"
+      data-fs-part="row-action"
       [rowAction]="action"
       [row]="row"
       [ngClass]="{ 'mobile-hide': action.menu === undefined }"
@@ -14,6 +15,7 @@
 @if (menuRowActions.length || (restoreMode && restoreAction)) {
   <fs-menu
       class="row-menu-action"
+      data-fs-part="row-menu"
       #menuRef>
     <!-- Case when we have usual menu actions -->
     @if (!restoreMode || (restoreMode && !restoreAction)) {

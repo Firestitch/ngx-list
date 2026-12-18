@@ -4,7 +4,9 @@
 }
 <!-- Selection -->
 @if (selection && (selection.enabled$ | async)) {
-  <td class="fs-list-col fs-list-col-selection">
+  <td
+    class="fs-list-col fs-list-col-selection"
+    data-fs-part="select">
     @if (!isGroupFooterRow()) {
       <mat-checkbox
         (change)="selectRow($event)"
@@ -41,7 +43,9 @@
 }
 <!-- Row Actions -->
 @if (hasRowActions && !(reorderEnabled && reorderStrategy === ReorderStrategy.Manual)) {
-  <td class="fs-list-col actions-col">
+  <td
+    class="fs-list-col actions-col"
+    data-fs-part="row-actions">
     @if (!isGroupFooterRow()) {
       <fs-list-row-actions
         [row]="row()"
@@ -60,6 +64,7 @@
   @if (dragCellVisible() && !isGroupFooterRow()) {
     <td
         class="fs-list-col drag-col"
+        data-fs-part="drag"
         [class.drag-disabled]="isDragDisabled"
         (mousedown)="dragStart($event)"
         (touchstart)="dragStart($event)">

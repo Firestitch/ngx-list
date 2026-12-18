@@ -38,6 +38,8 @@ export class FsHeadCellComponent extends FsCellComponent implements OnInit, OnCh
   // with (CC-T3892).
   public override role = 'columnheader';
 
+  public override fsPart = 'header';
+
   public cellContext: any = {};
 
   private _resize = inject(ResizeController, { optional: true });

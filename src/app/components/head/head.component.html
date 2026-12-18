@@ -5,7 +5,9 @@
   }
   <!-- Selection -->
   @if (selection && !(selection.disabled$ | async)) {
-    <th class="fs-list-col fs-list-col-selection">
+    <th
+      class="fs-list-col fs-list-col-selection"
+      data-fs-part="select-all">
       <mat-checkbox
         (change)="selectAll($event)"
         [checked]="selectedAll">

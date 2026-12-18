@@ -34,6 +34,15 @@ export class FsCellComponent implements OnInit, OnChanges, OnDestroy {
 
   @HostBinding('attr.role') public role = 'gridcell';
 
+  /** Test hook (@firestitch/test): a cell; a head cell overrides it. */
+  @HostBinding('attr.data-fs-part') public fsPart = 'cell';
+
+  /** Test hook: the column's name. */
+  @HostBinding('attr.data-fs-column')
+  public get fsColumn(): string | null {
+    return this.column?.name || null;
+  }
+
   @Input() public column: Column;
   @Input() public rowIndex: number;
   public row = input<Row>();

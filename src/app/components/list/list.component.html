@@ -43,7 +43,9 @@
     </div>
     <ng-content select="[fs-list-content]"></ng-content>
     @if (fetchFailed$ | async) {
-      <div class="fs-list-error">
+      <div
+        class="fs-list-error"
+        data-fs-part="error">
         <fs-message-error>{{ errorMessage }}</fs-message-error>
       </div>
     } @else {
@@ -117,6 +119,7 @@
       @if (list.paging.hasControls) {
         <fs-list-pagination
           class="fs-list-pagination"
+          data-fs-part="paging"
           [rows]="listData"
           [pagination]="list.paging">
         </fs-list-pagination>
@@ -127,7 +130,8 @@
             class="fs-list-no-results-container">
             @if (list.noResults?.message && !list.emptyStateEnabled) {
               <div
-                class="fs-list-no-results">
+                class="fs-list-no-results"
+                data-fs-part="empty">
                 {{ list.noResults?.message }}
               </div>
             }

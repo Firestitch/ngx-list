@@ -52,6 +52,24 @@ implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('attr.role')
   public role = 'row';
 
+  /** Test hook (@firestitch/test): a record row, a group row or a group footer. */
+  @HostBinding('attr.data-fs-part')
+  public get fsPart(): string {
+    if (isGroupRow(this.row())) {
+      return 'group-row';
+    }
+
+    return isGroupFooterRow(this.row()) ? 'group-footer' : 'row';
+  }
+
+  /** Test hook: the record's id, when it has one. */
+  @HostBinding('attr.data-fs-key')
+  public get fsKey(): string | null {
+    const id = (this.row()?.data as { id?: unknown })?.id;
+
+    return id === undefined || id === null || id === '' ? null : String(id);
+  }
+
   public row = input<Row>();
 
   @Input() public rowActionsRaw: any[] = [];

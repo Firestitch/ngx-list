@@ -9,7 +9,9 @@
 </div>
 <!-- The list renders this only when PaginationController.hasControls says there is a bar to draw -->
 <ng-template #strategyLoadMore>
-  <div class="fs-list-load-more">
+  <div
+    class="fs-list-load-more"
+    data-fs-part="load-more">
     <button
         mat-stroked-button
         type="button"
@@ -29,7 +31,9 @@
     [ngTemplateOutlet]="prevPageButton"
     [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
   </ng-container>
-  <div class="number">
+  <div
+    class="number"
+    data-fs-part="page">
     {{ pagination.page | fsFormatNumber }} of {{ pagination.pages | fsFormatNumber }}
   </div>
   <ng-container
@@ -50,7 +54,9 @@
     [ngTemplateOutlet]="prevPageButton"
     [ngTemplateOutletContext]="{ disabled: !pagination.hasPrevPage }">
   </ng-container>
-  <div class="number">
+  <div
+    class="number"
+    data-fs-part="page">
     {{ pagination.page }}
   </div>
   <ng-container
@@ -66,6 +72,7 @@
       [matRippleRadius]="15"
       [matRippleCentered]="true"
       class="first"
+      data-fs-part="page-first"
       [class.disabled]="disabled"
       (click)="first()">
     <mat-icon>
@@ -81,6 +88,7 @@
       [matRippleRadius]="15"
       [matRippleCentered]="true"
       class="previous"
+      data-fs-part="page-previous"
       [class.disabled]="disabled"
       (click)="prev()">
     <mat-icon>
@@ -96,6 +104,7 @@
       [matRippleRadius]="15"
       [matRippleCentered]="true"
       class="next"
+      data-fs-part="page-next"
       [class.disabled]="disabled"
       (click)="next()">
     <mat-icon>
@@ -111,6 +120,7 @@
       [matRippleRadius]="15"
       [matRippleCentered]="true"
       class="last"
+      data-fs-part="page-last"
       [class.disabled]="disabled"
       (click)="last()">
     <mat-icon>
