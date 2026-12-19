@@ -20,4 +20,11 @@ import { FsFooterCellComponent } from './footer-cell/footer-cell.component';
 })
 export class FsFooterRowComponent extends FsRowComponent {
 
+  // The footer row has no row() of its own -> the inherited getter would read
+  // row().type on undefined and throw. It is also not a record row, so the
+  // test harness must not count it among the list's rows.
+  public override get fsPart(): string {
+    return 'footer';
+  }
+
 }
